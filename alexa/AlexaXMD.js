@@ -440,22 +440,6 @@ const sendNativeFlow = async (conn, jid, { title, text, footer, buttons = [], im
   return built
 }
 
-// A native-flow body is capped near 1024 characters, so .menu ships a category index and
-// the full 370-command list lives behind .allmenu. Counts are derived from the menu text
-// itself, so they cannot drift when a command is added.
-const buildMenuIndex = (fullMenu) => {
-  const cats = []
-  let cur = null
-  for (const line of String(fullMenu || '').split('\n')) {
-    const cat = line.match(/\u300c\s*\*(.+?)\*\s*\u300d/)
-    if (cat) { cur = { name: cat[1], n: 0 }; cats.push(cur); continue }
-    if (cur && line.includes('\u29ce')) cur.n += 1
-  }
-  const total = cats.reduce((sum, c) => sum + c.n, 0)
-  const prefix = global.prefix !== undefined && global.prefix !== null ? global.prefix : '.'
-  const rows = cats.map(c => `\u25b8 ${c.name} \u00b7 ${c.n}`).join('\n')
-  return `*ALEXA XMD* \u00b7 ${total} commands\n\n${rows}\n\n\u26a1 Tap *Ping* or *Website* below\n\ud83d\udccb Full list: ${prefix}allmenu`
-}
 
 console.log('[PACK] dispatch: cmd=%j public=%s creator=%s fromMe=%s chat=%s text=%j',
     command, EliteProTech.public, isCreator, m.key?.fromMe, m.chat, String(m.text || '').slice(0, 24))
@@ -10682,7 +10666,7 @@ const randomReaction = reactions[Math.floor(Math.random() * reactions.length)];
    break
  }
 
- const menuCaption = buildMenuIndex(elitemenuoh)
+ const menuCaption = blockquotedMenu
  const menuButtons = [
    { name: 'quick_reply', params: { display_text: '\u26a1 Ping', id: `${menuPrefix}ping` } },
    { name: 'cta_url', params: { display_text: '\ud83c\udf10 Website', url: menuUrl, merchant_url: menuUrl } },
