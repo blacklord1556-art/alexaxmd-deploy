@@ -1767,3 +1767,5 @@ async function launch() {
 }
 
 launch().catch(e => { logError('FATAL', e.message); process.exit(1); });
+
+// Deploys: commits to main are applied by alexa-deploy.timer on the host (see README).
