@@ -10668,18 +10668,18 @@ const randomReaction = reactions[Math.floor(Math.random() * reactions.length)];
 
  const menuCaption = blockquotedMenu
  const menuButtons = [
-   { name: 'quick_reply', params: { display_text: '\u26a1 Ping', id: `${menuPrefix}ping` } },
-   { name: 'cta_url', params: { display_text: '\ud83c\udf10 Website', url: menuUrl, merchant_url: menuUrl } },
+   { name: 'quick_reply', params: { display_text: '𝙋𝙞𝙣𝙜', id: `${menuPrefix}ping` } },
+   { name: 'cta_url', params: { display_text: '𝙒𝙚𝙗𝙨𝙞𝙩𝙚', url: menuUrl, merchant_url: menuUrl } },
  ]
 
- // One bubble: the picture is the interactive header, the index is the body, both buttons
- // sit underneath the caption instead of trailing it as a second message.
+ // One bubble: the picture is the interactive header, the full command list is the body, and
+ // both buttons sit underneath it instead of trailing it as a second message. No header title
+ // and no footer: the menu already names the bot, and the panel URL is behind the Website
+ // button rather than printed under the caption.
  let menuSent = false
  try {
    const menuBuilt = await sendNativeFlow(EliteProTech, m.chat, {
-     title: 'ALEXA XMD',
      text: menuCaption,
-     footer: menuUrl,
      buttons: menuButtons,
      image: menuMedia,
    })
