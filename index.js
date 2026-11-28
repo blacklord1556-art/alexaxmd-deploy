@@ -701,7 +701,7 @@ async function startWhatsApp(sessionId, telegramChatId = null, pairPhone = null,
         else if (request.status !== 'connected') request.status = 'disconnected';
         request.updatedAt = Date.now();
       }
-      logSession(sessionId, 'disconnected');
+      logSession(sessionId, 'disconnected code=' + code + ' [' + (DisconnectReason[code] || 'unknown') + ']');
       if (code === DisconnectReason.loggedOut) {
         logWarn(sessionId, 'Logged out – deleting session');
         notifiedConnected.delete(sessionId);
