@@ -6,7 +6,7 @@ import { exec, spawn, execSync } from 'node:child_process'
 import { performance } from 'node:perf_hooks'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
-import { generateWAMessageContent, generateWAMessageFromContent } from '@whiskeysockets/baileys'
+import { generateWAMessageContent, generateWAMessageFromContent, prepareWAMessageMedia } from '@whiskeysockets/baileys'
 import { webp2mp4File } from './lib/uploader.js'
 import { toAudio, toPTT, toVideo, ffmpeg } from './lib/converter.js'
 import { uploadToEliteProTechUrl, uploadToCatbox, uploadToEliteTempUrl } from './lib/urlclouds.js'
@@ -404,10 +404,28 @@ const nativeFlowNodes = (jid) => {
   return nodes
 }
 
-const sendNativeFlow = async (conn, jid, { title, text, footer, buttons = [] } = {}) => {
+const sendNativeFlow = async (conn, jid, { title, text, footer, buttons = [], image = null } = {}) => {
+  // A Buffer is uploaded here so it can ride along as the interactive header. If the upload
+  // fails the message is still sent, just without the picture: the buttons matter more.
+  let imageMessage = null
+  if (image) {
+    try {
+      const prepared = await prepareWAMessageMedia({ image }, { upload: conn.waUploadToServer })
+      imageMessage = prepared && prepared.imageMessage ? prepared.imageMessage : null
+    } catch (imageErr) {
+      console.log('[FLOW] image header failed:', imageErr.message)
+    }
+  }
+  const header = (title || imageMessage)
+    ? {
+        ...(title ? { title } : {}),
+        hasMediaAttachment: !!imageMessage,
+        ...(imageMessage ? { imageMessage } : {}),
+      }
+    : undefined
   const content = {
     interactiveMessage: {
-      ...(title ? { header: { title, hasMediaAttachment: false } } : {}),
+      ...(header ? { header } : {}),
       body: { text },
       ...(footer ? { footer: { text: footer } } : {}),
       nativeFlowMessage: {
@@ -420,6 +438,23 @@ const sendNativeFlow = async (conn, jid, { title, text, footer, buttons = [] } =
   const built = generateWAMessageFromContent(jid, content, { userJid: conn.user.id })
   await conn.relayMessage(jid, built.message, { messageId: built.key.id, additionalNodes: nativeFlowNodes(jid) })
   return built
+}
+
+// A native-flow body is capped near 1024 characters, so .menu ships a category index and
+// the full 370-command list lives behind .allmenu. Counts are derived from the menu text
+// itself, so they cannot drift when a command is added.
+const buildMenuIndex = (fullMenu) => {
+  const cats = []
+  let cur = null
+  for (const line of String(fullMenu || '').split('\n')) {
+    const cat = line.match(/\u300c\s*\*(.+?)\*\s*\u300d/)
+    if (cat) { cur = { name: cat[1], n: 0 }; cats.push(cur); continue }
+    if (cur && line.includes('\u29ce')) cur.n += 1
+  }
+  const total = cats.reduce((sum, c) => sum + c.n, 0)
+  const prefix = global.prefix !== undefined && global.prefix !== null ? global.prefix : '.'
+  const rows = cats.map(c => `\u25b8 ${c.name} \u00b7 ${c.n}`).join('\n')
+  return `*ALEXA XMD* \u00b7 ${total} commands\n\n${rows}\n\n\u26a1 Tap *Ping* or *Website* below\n\ud83d\udccb Full list: ${prefix}allmenu`
 }
 
 console.log('[PACK] dispatch: cmd=%j public=%s creator=%s fromMe=%s chat=%s text=%j',
@@ -10205,7 +10240,8 @@ Admins, owners and this bot are never affected.`)
     return reply(`❌ Invalid option. Use ${prefix}antibot to see the options.`)
 }
 break		
-case 'menu':
+case 'allmenu':
+case 'menu': {
 const liveMenuStatus = await buildLiveStatus(EliteProTech)
 let elitemenuoh = `${liveMenuStatus}
 ${readmore}
@@ -10635,51 +10671,65 @@ const randomReaction = reactions[Math.floor(Math.random() * reactions.length)];
  // Three attempts, each strictly simpler than the last, so a failure names its own cause:
  // quoted image -> unquoted image -> plain text. Any success stops the chain.
  const menuMedia = elitepropic || null
- let menuSent = false
- try {
-   if (menuMedia) {
-     await EliteProTech.sendMessage(m.chat, { image: menuMedia, caption: blockquotedMenu }, { quoted: m })
-     menuSent = true
-     console.log('[MENU] image+quote ok')
-   }
- } catch (e) { console.log('[MENU] image+quote failed:', e.message) }
- if (!menuSent && menuMedia) {
-   try {
-     await EliteProTech.sendMessage(m.chat, { image: menuMedia, caption: blockquotedMenu })
-     menuSent = true
-     console.log('[MENU] image (no quote) ok')
-   } catch (e) { console.log('[MENU] image (no quote) failed:', e.message) }
- }
- if (!menuSent) {
+ const menuPrefix = global.prefix !== undefined && global.prefix !== null ? global.prefix : '.'
+ const menuUrl = process.env.PANEL_URL || 'https://marcelo-ab3507490d43.herokuapp.com'
+
+ if (command === 'allmenu') {
    try {
      await EliteProTech.sendMessage(m.chat, { text: blockquotedMenu })
-     console.log('[MENU] text fallback ok')
-   } catch (e) { console.log('[MENU] text fallback failed:', e.message) }
+     console.log('[MENU] allmenu sent')
+   } catch (e) { console.log('[MENU] allmenu failed:', e.message) }
+   break
  }
 
- // The same two buttons as .ping, sent as their own native-flow message. An interactive
- // message cannot carry a media header here: when media is attached the visible text must
- // be passed as `caption`, not `body.text`, which is why the menu picture and the buttons
- // are two messages rather than one.
+ const menuCaption = buildMenuIndex(elitemenuoh)
+ const menuButtons = [
+   { name: 'quick_reply', params: { display_text: '\u26a1 Ping', id: `${menuPrefix}ping` } },
+   { name: 'cta_url', params: { display_text: '\ud83c\udf10 Website', url: menuUrl, merchant_url: menuUrl } },
+ ]
+
+ // One bubble: the picture is the interactive header, the index is the body, both buttons
+ // sit underneath the caption instead of trailing it as a second message.
+ let menuSent = false
  try {
-   const menuPrefix = global.prefix !== undefined && global.prefix !== null ? global.prefix : '.'
-   const menuUrl = process.env.PANEL_URL || 'https://marcelo-ab3507490d43.herokuapp.com'
-   const menuButtons = [
-     { name: 'quick_reply', params: { display_text: '⚡ Ping', id: `${menuPrefix}ping` } },
-     { name: 'quick_reply', params: { display_text: '🪙 Panel', id: `${menuPrefix}panel` } },
-     { name: 'cta_url', params: { display_text: '🌐 Website', url: menuUrl, merchant_url: menuUrl } },
-   ]
    const menuBuilt = await sendNativeFlow(EliteProTech, m.chat, {
      title: 'ALEXA XMD',
-     text: '⚙️ Quick actions — tap a button below',
+     text: menuCaption,
      footer: menuUrl,
      buttons: menuButtons,
+     image: menuMedia,
    })
-   console.log('[MENU] buttons relayed', menuBuilt.key.id)
+   menuSent = true
+   console.log('[MENU] one message (image+caption+buttons) relayed', menuBuilt.key.id)
  } catch (menuBtnErr) {
-   console.log('[MENU] buttons failed:', menuBtnErr.message)
+   console.log('[MENU] one message failed:', menuBtnErr.message)
+ }
+
+ if (!menuSent) {
+   // Fallback: the old picture-then-text chain, so the menu still arrives without buttons.
+   try {
+     if (menuMedia) {
+       await EliteProTech.sendMessage(m.chat, { image: menuMedia, caption: blockquotedMenu }, { quoted: m })
+       menuSent = true
+       console.log('[MENU] image+quote fallback ok')
+     }
+   } catch (e) { console.log('[MENU] image+quote failed:', e.message) }
+   if (!menuSent && menuMedia) {
+     try {
+       await EliteProTech.sendMessage(m.chat, { image: menuMedia, caption: blockquotedMenu })
+       menuSent = true
+       console.log('[MENU] image (no quote) fallback ok')
+     } catch (e) { console.log('[MENU] image (no quote) failed:', e.message) }
+   }
+   if (!menuSent) {
+     try {
+       await EliteProTech.sendMessage(m.chat, { text: blockquotedMenu })
+       console.log('[MENU] text fallback ok')
+     } catch (e) { console.log('[MENU] text fallback failed:', e.message) }
+   }
  }
  break
+ }
  }
 } catch (err) {
 console.log(util.format(err))
