@@ -385,6 +385,43 @@ async function buildLiveStatus(EliteProTech) {
 > ┗━━━━━━━━━━━━━❍`
 }
 
+// WhatsApp renders native-flow buttons only when the relay stanza carries the binary nodes
+// it expects: biz > interactive(native_flow v=1) > native_flow(v=9, name=mixed), plus a
+// `bot` node in 1:1 chats. Baileys adds none of these and relayMessage still resolves
+// without error, so a node-less button send looks successful, logs an id, and arrives with
+// no buttons at all. Every button message in this file goes through here.
+const nativeFlowNodes = (jid) => {
+  const nodes = [{
+    tag: 'biz',
+    attrs: {},
+    content: [{
+      tag: 'interactive',
+      attrs: { type: 'native_flow', v: '1' },
+      content: [{ tag: 'native_flow', attrs: { v: '9', name: 'mixed' } }],
+    }],
+  }]
+  if (!String(jid || '').endsWith('@g.us')) nodes.push({ tag: 'bot', attrs: { biz_bot: '1' } })
+  return nodes
+}
+
+const sendNativeFlow = async (conn, jid, { title, text, footer, buttons = [] } = {}) => {
+  const content = {
+    interactiveMessage: {
+      ...(title ? { header: { title, hasMediaAttachment: false } } : {}),
+      body: { text },
+      ...(footer ? { footer: { text: footer } } : {}),
+      nativeFlowMessage: {
+        buttons: buttons.map(b => ({ name: b.name, buttonParamsJson: JSON.stringify(b.params) })),
+        messageParamsJson: '',
+        messageVersion: 3,
+      },
+    },
+  }
+  const built = generateWAMessageFromContent(jid, content, { userJid: conn.user.id })
+  await conn.relayMessage(jid, built.message, { messageId: built.key.id, additionalNodes: nativeFlowNodes(jid) })
+  return built
+}
+
 console.log('[PACK] dispatch: cmd=%j public=%s creator=%s fromMe=%s chat=%s text=%j',
     command, EliteProTech.public, isCreator, m.key?.fromMe, m.chat, String(m.text || '').slice(0, 24))
  switch (command) {
@@ -10627,28 +10664,18 @@ const randomReaction = reactions[Math.floor(Math.random() * reactions.length)];
  try {
    const menuPrefix = global.prefix !== undefined && global.prefix !== null ? global.prefix : '.'
    const menuUrl = process.env.PANEL_URL || 'https://marcelo-ab3507490d43.herokuapp.com'
-   const menuInteractive = generateWAMessageFromContent(m.chat, {
-     viewOnceMessageV2: {
-       message: {
-         messageContextInfo: { deviceListMetadata: {}, deviceListMetadataVersion: 2 },
-         interactiveMessage: {
-           header: { title: 'ALEXA XMD', hasMediaAttachment: false },
-           body: { text: 'Choose an action' },
-           footer: { text: menuUrl },
-           nativeFlowMessage: {
-             buttons: [
-               { name: 'quick_reply', buttonParamsJson: JSON.stringify({ display_text: 'Ping', id: `${menuPrefix}ping` }) },
-               { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Website', url: menuUrl, merchant_url: menuUrl }) },
-             ],
-             messageParamsJson: '',
-             messageVersion: 3,
-           },
-         },
-       },
-     },
-   }, { userJid: EliteProTech.user.id })
-   await EliteProTech.relayMessage(m.chat, menuInteractive.message, { messageId: menuInteractive.key.id })
-   console.log('[MENU] buttons relayed', menuInteractive.key.id)
+   const menuButtons = [
+     { name: 'quick_reply', params: { display_text: '⚡ Ping', id: `${menuPrefix}ping` } },
+     { name: 'quick_reply', params: { display_text: '🪙 Panel', id: `${menuPrefix}panel` } },
+     { name: 'cta_url', params: { display_text: '🌐 Website', url: menuUrl, merchant_url: menuUrl } },
+   ]
+   const menuBuilt = await sendNativeFlow(EliteProTech, m.chat, {
+     title: 'ALEXA XMD',
+     text: '⚙️ Quick actions — tap a button below',
+     footer: menuUrl,
+     buttons: menuButtons,
+   })
+   console.log('[MENU] buttons relayed', menuBuilt.key.id)
  } catch (menuBtnErr) {
    console.log('[MENU] buttons failed:', menuBtnErr.message)
  }
