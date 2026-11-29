@@ -1633,6 +1633,28 @@ function startPingLoop() {
     pairing: true,
   }));
 
+  // .menu2 — phone-style app grid rendered by helper/menu2.js.
+  // Served over HTTP so the .menu2 command can hand out a tappable link.
+  app.get('/menu2', (req, res) => {
+    try {
+      const { generateSimpleMenu } = require('./helper/menu2');
+      const asked = String(req.query.n || '').replace(/\D/g, '');
+      const live = [...activeSockets.keys()]
+        .map(k => String(k).split('_').pop())
+        .filter(v => v && /^\d+$/.test(v))[0] || '';
+      res.type('html').send(generateSimpleMenu(
+        String(req.query.name || 'User').slice(0, 40),
+        settings.BOT_NAME,
+        settings.BOT_VERSION,
+        String(req.query.owner || '') === '1',
+        asked || live,
+      ));
+    } catch (err) {
+      logError('MENU2', err.message);
+      res.status(500).type('text').send('menu2 unavailable');
+    }
+  });
+
   app.post('/api/pair/start', async (req, res) => {
     const phone = String(req.body?.phone || '').replace(/\D/g, '');
     if (!/^\d{7,15}$/.test(phone)) {

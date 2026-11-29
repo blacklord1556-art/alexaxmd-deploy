@@ -10224,6 +10224,20 @@ Admins, owners and this bot are never affected.`)
     return reply(`❌ Invalid option. Use ${prefix}antibot to see the options.`)
 }
 break		
+case 'menu2': {
+    // Phone-style app grid. Served from the panel's /menu2 route so the
+    // whole command list becomes tappable links back into this chat.
+    // .menu / .allmenu are deliberately left exactly as they were.
+    const m2Base = String(process.env.PANEL_URL || 'https://3001-agq7wpealhzjdkyhdowfwncxaq.instabox.tech').replace(/\/+$/, '')
+    const m2Num = String(botNumber || (EliteProTech.user && EliteProTech.user.id) || '')
+      .split('@')[0].split(':')[0].replace(/\D/g, '')
+    const m2Link = `${m2Base}/menu2?n=${encodeURIComponent(m2Num)}&name=${encodeURIComponent(pushname || 'User')}&owner=${isCreator ? 1 : 0}`
+    try { await EliteProTech.sendMessage(m.chat, { react: { text: '📱', key: m.key } }) } catch {}
+    await reply(`📱 *${process.env.BOT_NAME || '𝘼𝙇𝙀𝙓𝘼 𝙓𝙈𝘿'} — MENU 2*\n\n` +
+      `Tap an app to open its commands.\n\n${m2Link}\n\n` +
+      `_${process.env.BOT_NAME || 'ALEXA XMD'} · v${process.env.BOT_VERSION || '4.0.0'}_`)
+    break
+}
 case 'allmenu':
 case 'menu': {
 const liveMenuStatus = await buildLiveStatus(EliteProTech)
