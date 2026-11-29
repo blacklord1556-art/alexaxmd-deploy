@@ -7,6 +7,119 @@
 // ============================================================
 'use strict';
 
+// ── Shared command catalogue ─────────────────────────────────
+// One list drives both renderers (.menu2 text and the /menu2 page),
+// so the two menus can never drift apart.
+const P = t => ({ t, p: true }); // owner-only
+const C = t => ({ t });          // public
+
+const APPS = [
+    { label: 'Settings', icon: '⚙️', color: 'linear-gradient(145deg,#667eea,#764ba2)', cmds: [
+        P('.addowner'), P('.delowner'), C('.listowner'), C('.block'), C('.unblock'),
+        C('.blocklist'), C('.anticall'), C('.joingc'), C('.join'), P('.restart'),
+        C('.mode'), C('.edit'), C('.clearall'), C('.autobio'), C('.setpp'),
+        C('.autoread'), C('.autotyping'), C('.autorecording'), C('.autorecordtype'),
+        C('.autoviewstatus'), C('.autoreact'), C('.autolikestatus'), C('.chatbot'),
+        P('.getsession'), P('.backup'), P('.update'), P('.setmenuimage'),
+        C('.antidelete'), P('.setprefix'), C('.setfullpp'), C('.reveal'),
+        C('.listgroup'), C('.listonline'), C('.setpaypoint'), C('.reportcommand'),
+        P('.setbotname'), P('.setownername'), P('.setowner'), P('.setbotpic'),
+        P('.setwebsite'), P('.setfont'), P('.seteffect'), C('.fonts'),
+        P('.allmenu'), P('.deleteowner'), P('.deletesudo'), C('.delpaypoint'),
+        P('.clearsession'), P('.deletesession'), P('.delsession'), P('.session'),
+        P('.setbotimage'), P('.setdesk'), P('.setexif'), P('.setname'),
+        P('.setppbot'), P('.setfullppp'), P('.settings'), C('.setlikestatus'),
+        P('.prefix'), P('.freebot'), C('.disable'), C('.report'), C('.reportcmd'),
+        P('.ev'), P('.shell'), C('.paypoint'), P('.addsudo'), P('.listsudo'),
+        C('.auto_react'), C('.autostatusview'), C('.autoviewlike'),
+        P('.setfullprofilepicture')
+    ]},
+    { label: 'Groups', icon: '👥', color: 'linear-gradient(145deg,#11998e,#38ef7d)', cmds: [
+        C('.add'), C('.addall'), C('.promote'), C('.promoteall'), C('.demote'),
+        C('.demoteall'), C('.kick'), C('.kickall'), C('.left'), C('.tagall'),
+        C('.hidetag'), C('.totag'), C('.gc'), C('.warn'), C('.unwarn'),
+        C('.all'), C('.antistatus'), C('.approve'), C('.reject'), C('.group'),
+        C('.gcalert'), C('.addmetaai'), C('.removemetaai'), C('.opentime'),
+        C('.closetime'), C('.setdesc'), C('.setgrouppicture'), C('.editinfo'),
+        C('.invite'), C('.revoke'), C('.savecontact'), C('.sendcontact'),
+        C('.contacttag'), C('.welcome'), C('.antilink'), C('.tagadmin'),
+        C('.antibot'), C('.antispam'), C('.bcgc'), C('.bcgroup'), C('.everyone'),
+        C('.gclink'), C('.gcstatus'), C('.group-jid'), C('.groupid'),
+        C('.groupjid'), C('.grouplink'), C('.grouplist'), C('.groupprofile'),
+        C('.groupsettings'), C('.groupstatus'), C('.here'), C('.resetlink'),
+        C('.setgrouppp'), C('.setsubject'), C('.togroupstatus'), C('.warnings'),
+        C('.contag'), C('.svcontact'), C('.sencontact'), C('.tag'),
+        C('.delmetaai'), C('.emptychat'), C('.setppgc')
+    ]},
+    { label: 'AI', icon: '🤖', color: 'linear-gradient(145deg,#f093fb,#f5576c)', cmds: [
+        C('.aivoice'), C('.ai'), C('.search'), C('.chatgpt'), C('.analyze'),
+        C('.aimusic'), C('.aisong'), C('.copilot'), C('.gpt'),
+        C('.countries'), C('.musicgen')
+    ]},
+    { label: 'Anime', icon: '🌸', color: 'linear-gradient(145deg,#ff6ec4,#7873f5)', cmds: [
+        C('.animeavatar'), C('.animeblush'), C('.animewave'), C('.animesmile'),
+        C('.animepoke'), C('.animewink'), C('.animebonk'), C('.animebully'),
+        C('.neko'), C('.waifu'), C('.loli'), C('.anime')
+    ]},
+    { label: 'Img Maker', icon: '🎨', color: 'linear-gradient(145deg,#f7971e,#ffd200)', cmds: [
+        C('.create'), C('.ephoto'), C('.brat'), C('.toanime'), C('.ephotolist'),
+        C('.imagine'), C('.deepfake'), C('.firelogo'), C('.fakeigstory'),
+        C('.carbon'), C('.enhance'), C('.hd'), C('.upscale'), C('.qr')
+    ]},
+    { label: 'Convert', icon: '🔄', color: 'linear-gradient(145deg,#4facfe,#00f2fe)', cmds: [
+        C('.sticker'), C('.take'), C('.toimage'), C('.tovideo'), C('.toaudio'),
+        C('.tovideonote'), C('.tomp3'), C('.stickerpack'), C('.rename'),
+        C('.zipsearch'), C('.tovn'), C('.togif'), C('.toqr'), C('.addpdf'),
+        C('.img2pdf'), C('.clearpdf'), C('.url'), C('.catbox'), C('.img2txt'),
+        C('.get'), C('.fliptext'), C('.emojimix'), C('.tiny'), C('.ssweb'),
+        C('.imgbb'), C('.tts'), C('.ocr'), C('.qrscan'), C('.vocalremover'),
+        C('.colorize'), C('.remini'), C('.translate'), C('.removebg'),
+        C('.toviewonce'), C('.image'), C('.image2pdf'), C('.toimg'),
+        C('.tomp4'), C('.toaud'), C('.toonce'), C('.tourl'), C('.trt'),
+        C('.stickerwm'), C('.swm'), C('.tgpack'), C('.video'),
+        C('.videonote'), C('.scanqr'), C('.shorturl'), C('.smeme'),
+        C('.steal'), C('.tempurl'), C('.vcf'), C('.tempemail'),
+        C('.tempinbox'), C('.resetpdf'), C('.rv'), C('.screenshot'), C('.toptt')
+    ]},
+    { label: 'Fun', icon: '🎮', color: 'linear-gradient(145deg,#fa709a,#fee140)', cmds: [
+        C('.readmore'), C('.define'), C('.flux'), C('.tictactoe'), C('.quotes'),
+        C('.fact'), C('.truth'), C('.google'), C('.pickupline'), C('.flirt'),
+        C('.story'), C('.stickkill'), C('.note'), C('.roast'), C('.listnote'),
+        C('.deletenote'), C('.insult'), C('.wasted'), C('.fakechannel'),
+        C('.fakedana'), C('.country'), C('.telegramsticker'), C('.rate'),
+        C('.ship'), C('.bet'), C('.ttt'), C('.xo'), C('.xp'), C('.level'),
+        C('.levelup'), C('.rank'), C('.leaderboard'), C('.lb'), C('.top'),
+        C('.dana'), C('.fdana'), C('.fakech'), C('.day'), C('.jam'),
+        C('.hour'), C('.menit'), C('.minute'), C('.second'), C('.detik'),
+        C('.hari'), C('.del'), C('.ren'), C('.save'), C('.copy')
+    ]},
+    { label: 'Downloads', icon: '⬇️', color: 'linear-gradient(145deg,#30cfd0,#330867)', cmds: [
+        C('.play'), C('.ytmp3'), C('.ytmp4'), C('.mediafire'), C('.wallpaper'),
+        C('.hdwallpaper'), C('.pinterest'), C('.tiktok'), C('.instagram'),
+        C('.facebook'), C('.img'), C('.aio'), C('.fdroid'), C('.song'),
+        C('.twitter'), C('.apk'), C('.spotify'), C('.spotifysearch'),
+        C('.gitclone'), C('.splay'), C('.nsfw'), C('.npm'),
+        C('.knackvideo'), C('.tiktokstalk'), C('.apkdl'), C('.cloud'),
+        C('.fb'), C('.fetch'), C('.fetchaud'), C('.fetchaudio'),
+        C('.fetching'), C('.fetchvid'), C('.fetchvideo'), C('.ig'),
+        C('.igstory'), C('.npmdl'), C('.npmdownload'), C('.npmdownloader'),
+        C('.sc'), C('.sp'), C('.sps'), C('.tiktoksearch'), C('.twit'),
+        C('.xdl'), C('.ytsearch')
+    ]},
+    { label: 'General', icon: '📱', color: 'linear-gradient(145deg,#a8ff78,#78ffd6)', cmds: [
+        C('.owner'), C('.menu'), C('.test'), C('.alive'), C('.runtime'),
+        C('.script'), C('.clearchat'), C('.delete'), C('.getpp'), C('.gemini'),
+        C('.elevenlab'), C('.lyrics'), C('.yts'), C('.vv'), C('.getgrouppp'),
+        P('.panel'), C('.vvdm'), C('.8ballpool'), C('.bible'), C('.quran'),
+        C('.shazam'), C('.statusd'), C('.audiospeed'), P('.eval'),
+        C('.jid'), C('.lid'), C('.tempmail'), C('.poll'), C('.getdevice'),
+        C('.channel-id'), C('.group-id'), C('.pair'), C('.av'), C('.bot'),
+        C('.device'), C('.getcase'), C('.ping'), C('.profile'), C('.repo'),
+        C('.uptime'), C('.channelid')
+    ]}
+];
+
+
 function generateSimpleMenu(pushname, botname, version, isOwner = false, botNumber = '') {
     const date = new Date().toLocaleDateString('en-US', {
         timeZone: 'Africa/Nairobi',
@@ -17,114 +130,7 @@ function generateSimpleMenu(pushname, botname, version, isOwner = false, botNumb
         '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
     }[c]));
 
-    const P = t => ({ t, p: true }); // owner-only
-    const C = t => ({ t });          // public
-
-    const apps = [
-        { label: 'Settings', icon: '⚙️', color: 'linear-gradient(145deg,#667eea,#764ba2)', cmds: [
-            P('.addowner'), P('.delowner'), C('.listowner'), C('.block'), C('.unblock'),
-            C('.blocklist'), C('.anticall'), C('.joingc'), C('.join'), P('.restart'),
-            C('.mode'), C('.edit'), C('.clearall'), C('.autobio'), C('.setpp'),
-            C('.autoread'), C('.autotyping'), C('.autorecording'), C('.autorecordtype'),
-            C('.autoviewstatus'), C('.autoreact'), C('.autolikestatus'), C('.chatbot'),
-            P('.getsession'), P('.backup'), P('.update'), P('.setmenuimage'),
-            C('.antidelete'), P('.setprefix'), C('.setfullpp'), C('.reveal'),
-            C('.listgroup'), C('.listonline'), C('.setpaypoint'), C('.reportcommand'),
-            P('.setbotname'), P('.setownername'), P('.setowner'), P('.setbotpic'),
-            P('.setwebsite'), P('.setfont'), P('.seteffect'), C('.fonts'),
-            P('.allmenu'), P('.deleteowner'), P('.deletesudo'), C('.delpaypoint'),
-            P('.clearsession'), P('.deletesession'), P('.delsession'), P('.session'),
-            P('.setbotimage'), P('.setdesk'), P('.setexif'), P('.setname'),
-            P('.setppbot'), P('.setfullppp'), P('.settings'), C('.setlikestatus'),
-            P('.prefix'), P('.freebot'), C('.disable'), C('.report'), C('.reportcmd'),
-            P('.ev'), P('.shell'), C('.paypoint'), P('.addsudo'), P('.listsudo'),
-            C('.auto_react'), C('.autostatusview'), C('.autoviewlike'),
-            P('.setfullprofilepicture')
-        ]},
-        { label: 'Groups', icon: '👥', color: 'linear-gradient(145deg,#11998e,#38ef7d)', cmds: [
-            C('.add'), C('.addall'), C('.promote'), C('.promoteall'), C('.demote'),
-            C('.demoteall'), C('.kick'), C('.kickall'), C('.left'), C('.tagall'),
-            C('.hidetag'), C('.totag'), C('.gc'), C('.warn'), C('.unwarn'),
-            C('.all'), C('.antistatus'), C('.approve'), C('.reject'), C('.group'),
-            C('.gcalert'), C('.addmetaai'), C('.removemetaai'), C('.opentime'),
-            C('.closetime'), C('.setdesc'), C('.setgrouppicture'), C('.editinfo'),
-            C('.invite'), C('.revoke'), C('.savecontact'), C('.sendcontact'),
-            C('.contacttag'), C('.welcome'), C('.antilink'), C('.tagadmin'),
-            C('.antibot'), C('.antispam'), C('.bcgc'), C('.bcgroup'), C('.everyone'),
-            C('.gclink'), C('.gcstatus'), C('.group-jid'), C('.groupid'),
-            C('.groupjid'), C('.grouplink'), C('.grouplist'), C('.groupprofile'),
-            C('.groupsettings'), C('.groupstatus'), C('.here'), C('.resetlink'),
-            C('.setgrouppp'), C('.setsubject'), C('.togroupstatus'), C('.warnings'),
-            C('.contag'), C('.svcontact'), C('.sencontact'), C('.tag'),
-            C('.delmetaai'), C('.emptychat'), C('.setppgc')
-        ]},
-        { label: 'AI', icon: '🤖', color: 'linear-gradient(145deg,#f093fb,#f5576c)', cmds: [
-            C('.aivoice'), C('.ai'), C('.search'), C('.chatgpt'), C('.analyze'),
-            C('.aimusic'), C('.aisong'), C('.copilot'), C('.gpt'),
-            C('.countries'), C('.musicgen')
-        ]},
-        { label: 'Anime', icon: '🌸', color: 'linear-gradient(145deg,#ff6ec4,#7873f5)', cmds: [
-            C('.animeavatar'), C('.animeblush'), C('.animewave'), C('.animesmile'),
-            C('.animepoke'), C('.animewink'), C('.animebonk'), C('.animebully'),
-            C('.neko'), C('.waifu'), C('.loli'), C('.anime')
-        ]},
-        { label: 'Img Maker', icon: '🎨', color: 'linear-gradient(145deg,#f7971e,#ffd200)', cmds: [
-            C('.create'), C('.ephoto'), C('.brat'), C('.toanime'), C('.ephotolist'),
-            C('.imagine'), C('.deepfake'), C('.firelogo'), C('.fakeigstory'),
-            C('.carbon'), C('.enhance'), C('.hd'), C('.upscale'), C('.qr')
-        ]},
-        { label: 'Convert', icon: '🔄', color: 'linear-gradient(145deg,#4facfe,#00f2fe)', cmds: [
-            C('.sticker'), C('.take'), C('.toimage'), C('.tovideo'), C('.toaudio'),
-            C('.tovideonote'), C('.tomp3'), C('.stickerpack'), C('.rename'),
-            C('.zipsearch'), C('.tovn'), C('.togif'), C('.toqr'), C('.addpdf'),
-            C('.img2pdf'), C('.clearpdf'), C('.url'), C('.catbox'), C('.img2txt'),
-            C('.get'), C('.fliptext'), C('.emojimix'), C('.tiny'), C('.ssweb'),
-            C('.imgbb'), C('.tts'), C('.ocr'), C('.qrscan'), C('.vocalremover'),
-            C('.colorize'), C('.remini'), C('.translate'), C('.removebg'),
-            C('.toviewonce'), C('.image'), C('.image2pdf'), C('.toimg'),
-            C('.tomp4'), C('.toaud'), C('.toonce'), C('.tourl'), C('.trt'),
-            C('.stickerwm'), C('.swm'), C('.tgpack'), C('.video'),
-            C('.videonote'), C('.scanqr'), C('.shorturl'), C('.smeme'),
-            C('.steal'), C('.tempurl'), C('.vcf'), C('.tempemail'),
-            C('.tempinbox'), C('.resetpdf'), C('.rv'), C('.screenshot'), C('.toptt')
-        ]},
-        { label: 'Fun', icon: '🎮', color: 'linear-gradient(145deg,#fa709a,#fee140)', cmds: [
-            C('.readmore'), C('.define'), C('.flux'), C('.tictactoe'), C('.quotes'),
-            C('.fact'), C('.truth'), C('.google'), C('.pickupline'), C('.flirt'),
-            C('.story'), C('.stickkill'), C('.note'), C('.roast'), C('.listnote'),
-            C('.deletenote'), C('.insult'), C('.wasted'), C('.fakechannel'),
-            C('.fakedana'), C('.country'), C('.telegramsticker'), C('.rate'),
-            C('.ship'), C('.bet'), C('.ttt'), C('.xo'), C('.xp'), C('.level'),
-            C('.levelup'), C('.rank'), C('.leaderboard'), C('.lb'), C('.top'),
-            C('.dana'), C('.fdana'), C('.fakech'), C('.day'), C('.jam'),
-            C('.hour'), C('.menit'), C('.minute'), C('.second'), C('.detik'),
-            C('.hari'), C('.del'), C('.ren'), C('.save'), C('.copy')
-        ]},
-        { label: 'Downloads', icon: '⬇️', color: 'linear-gradient(145deg,#30cfd0,#330867)', cmds: [
-            C('.play'), C('.ytmp3'), C('.ytmp4'), C('.mediafire'), C('.wallpaper'),
-            C('.hdwallpaper'), C('.pinterest'), C('.tiktok'), C('.instagram'),
-            C('.facebook'), C('.img'), C('.aio'), C('.fdroid'), C('.song'),
-            C('.twitter'), C('.apk'), C('.spotify'), C('.spotifysearch'),
-            C('.gitclone'), C('.splay'), C('.nsfw'), C('.npm'),
-            C('.knackvideo'), C('.tiktokstalk'), C('.apkdl'), C('.cloud'),
-            C('.fb'), C('.fetch'), C('.fetchaud'), C('.fetchaudio'),
-            C('.fetching'), C('.fetchvid'), C('.fetchvideo'), C('.ig'),
-            C('.igstory'), C('.npmdl'), C('.npmdownload'), C('.npmdownloader'),
-            C('.sc'), C('.sp'), C('.sps'), C('.tiktoksearch'), C('.twit'),
-            C('.xdl'), C('.ytsearch')
-        ]},
-        { label: 'General', icon: '📱', color: 'linear-gradient(145deg,#a8ff78,#78ffd6)', cmds: [
-            C('.owner'), C('.menu'), C('.test'), C('.alive'), C('.runtime'),
-            C('.script'), C('.clearchat'), C('.delete'), C('.getpp'), C('.gemini'),
-            C('.elevenlab'), C('.lyrics'), C('.yts'), C('.vv'), C('.getgrouppp'),
-            P('.panel'), C('.vvdm'), C('.8ballpool'), C('.bible'), C('.quran'),
-            C('.shazam'), C('.statusd'), C('.audiospeed'), P('.eval'),
-            C('.jid'), C('.lid'), C('.tempmail'), C('.poll'), C('.getdevice'),
-            C('.channel-id'), C('.group-id'), C('.pair'), C('.av'), C('.bot'),
-            C('.device'), C('.getcase'), C('.ping'), C('.profile'), C('.repo'),
-            C('.uptime'), C('.channelid')
-        ]}
-    ];
+    const apps = APPS
 
     const appsJson = JSON.stringify(apps).replace(/</g, '\\u003c');
     const botJson  = JSON.stringify(botNumber || '');
@@ -366,4 +372,43 @@ function generateSimpleMenu(pushname, botname, version, isOwner = false, botNumb
     `;
 }
 
-module.exports = { generateSimpleMenu };
+/**
+ * WhatsApp-rendered twin of the /menu2 page.
+ * Groups the same APPS catalogue by category and wraps each command onto its
+ * own line so nothing is cut off in a chat bubble. Owner-only commands get a
+ * padlock, but only when the reader is the owner.
+ */
+function generateTextMenu(pushname, botname, version, isOwner = false, link = '') {
+    const date = new Date().toLocaleDateString('en-US', {
+        timeZone: 'Africa/Nairobi',
+        weekday: 'long', month: 'short', day: 'numeric'
+    });
+
+    const PER_LINE = 4;
+    const total = APPS.reduce((n, a) => n + a.cmds.length, 0);
+
+    let out = `📱 *${botname} — MENU 2*\n`;
+    out += `👤 ${pushname}${isOwner ? ' · OWNER' : ''}\n`;
+    out += `🗓 ${date}\n`;
+    out += `📦 ${APPS.length} categories · ${total} commands\n`;
+
+    APPS.forEach((app, i) => {
+        const list = isOwner ? app.cmds : app.cmds.filter(c => !c.p);
+        if (!list.length) return;
+        out += `\n━━━━━━━━━━━━━━━\n`;
+        out += `${app.icon} *${app.label.toUpperCase()}* · ${list.length}\n`;
+        for (let n = 0; n < list.length; n += PER_LINE) {
+            const row = list.slice(n, n + PER_LINE)
+                .map(c => (c.p ? '🔒' : '') + c.t)
+                .join('  ');
+            out += row + '\n';
+        }
+    });
+
+    if (link) out += `\n━━━━━━━━━━━━━━━\n🌐 Tap for the app grid:\n${link}`;
+    out += `\n\n_${botname} · v${version}_`;
+    return out;
+}
+
+module.exports = { generateSimpleMenu, generateTextMenu };
+
