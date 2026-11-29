@@ -440,6 +440,52 @@ const sendNativeFlow = async (conn, jid, { title, text, footer, buttons = [], im
   return built
 }
 
+// ── Rich mini-apps ──────────────────────────────────────────
+// WhatsApp only renders an HTML canvas through the GenAI rich-response
+// envelope below; it is version-gated, so every caller keeps a text fallback.
+const ALEXA_DIR = path.dirname(new URL(import.meta.url).pathname)
+
+const RICH_APP_FALLBACK = name =>
+  `╭─❏ 「 ${name} 」\n│ This mini-app could not render on this client.\n╰───────────────`
+
+function buildRichAppMessage(jid, html) {
+  const rid = (globalThis.crypto && globalThis.crypto.randomUUID)
+    ? globalThis.crypto.randomUUID()
+    : Date.now().toString(36) + Math.random().toString(36).slice(2)
+  const data = Buffer.from(JSON.stringify({
+    __typename: 'GenAIUnifiedResponse',
+    response_id: rid,
+    sections: [{
+      __typename: 'GenAIUnifiedResponseSection',
+      view_model: {
+        __typename: 'GenAISingleLayoutViewModel',
+        primitive: {
+          __typename: 'FOAHtmlPrimitiveDemoDONOTUSE',
+          trusted_sources: [],
+          payload: String(html).trim(),
+        },
+      },
+    }],
+  })).toString('base64')
+  return generateWAMessageFromContent(jid, {
+    botForwardedMessage: {
+      message: {
+        richResponseMessage: {
+          messageType: 1,
+          unifiedResponse: { data },
+          contextInfo: { isForwarded: true, forwardOrigin: 4 },
+        },
+      },
+    },
+  }, {})
+}
+
+async function sendRichApp(conn, jid, html) {
+  const built = buildRichAppMessage(jid, html)
+  await conn.relayMessage(jid, built.message, { messageId: built.key.id })
+  return built
+}
+
 
 console.log('[PACK] dispatch: cmd=%j public=%s creator=%s fromMe=%s chat=%s text=%j',
     command, EliteProTech.public, isCreator, m.key?.fromMe, m.chat, String(m.text || '').slice(0, 24))
@@ -10247,6 +10293,27 @@ case 'menu2': {
     } catch (e) {
       console.log('[MENU2] failed:', e.message)
       await reply(`❌ Menu 2 failed: ${e.message}`).catch(() => {})
+    }
+    break
+}
+case 'snake':
+case 'worm': {
+    // Live Snake canvas mini-app. Renders inside WhatsApp when the client
+    // supports rich responses; otherwise the text fallback is sent instead.
+    let snakeHtml = ''
+    try {
+      snakeHtml = fs.readFileSync(path.join(ALEXA_DIR, 'snake-app.html'), 'utf8')
+    } catch (e) {
+      console.log('[SNAKE] app file missing:', e.message)
+    }
+    if (!snakeHtml) return reply('❌ Snake app is missing on the server. Ask the owner to redeploy.')
+    try { await EliteProTech.sendMessage(m.chat, { react: { text: '🐍', key: m.key } }) } catch {}
+    try {
+      await sendRichApp(EliteProTech, m.chat, snakeHtml)
+      console.log('[SNAKE] rich mini-app relayed')
+    } catch (e) {
+      console.log('[SNAKE] mini-app unavailable:', e.message)
+      await reply(RICH_APP_FALLBACK('SNAKE'))
     }
     break
 }

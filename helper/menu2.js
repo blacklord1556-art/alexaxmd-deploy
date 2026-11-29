@@ -82,7 +82,7 @@ const APPS = [
         C('.tempinbox'), C('.resetpdf'), C('.rv'), C('.screenshot'), C('.toptt')
     ]},
     { label: 'Fun', icon: '🎮', color: 'linear-gradient(145deg,#fa709a,#fee140)', cmds: [
-        C('.readmore'), C('.define'), C('.flux'), C('.tictactoe'), C('.quotes'),
+        C('.snake'), C('.worm'), C('.readmore'), C('.define'), C('.flux'), C('.tictactoe'), C('.quotes'),
         C('.fact'), C('.truth'), C('.google'), C('.pickupline'), C('.flirt'),
         C('.story'), C('.stickkill'), C('.note'), C('.roast'), C('.listnote'),
         C('.deletenote'), C('.insult'), C('.wasted'), C('.fakechannel'),
