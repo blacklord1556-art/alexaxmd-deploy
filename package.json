@@ -1,7 +1,7 @@
 {
   "name": "alexaxmd",
   "version": "4.0.0",
-  "description": "ALEXAXMD — Telegram panel + WhatsApp (Baileys) engine with per-session state",
+  "description": "ALEXAXMD \u2014 Telegram panel + WhatsApp (Baileys) engine with per-session state",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
@@ -18,7 +18,7 @@
     "@hapi/boom": "^10.0.0",
     "@napi-rs/canvas": "^0.1.68",
     "@vitalets/google-translate-api": "^9.2.0",
-    "@whiskeysockets/baileys": "latest",
+    "@whiskeysockets/baileys": "github:frozenlorddev/varnox-baileys",
     "adm-zip": "^0.5.14",
     "awesome-phonenumber": "^5.9.0",
     "axios": "^1.7.2",
