@@ -332,6 +332,9 @@ input[type=text]:focus { box-shadow: inset 6px 6px 12px var(--shadow-dark), inse
       <div class="modal-title">Select country</div>
       <button class="modal-close neo-inset" data-close="country-overlay">✕</button>
     </div>
+    <div style="padding:0 18px 12px;">
+      <input type="text" id="country-search" class="neo-inset" placeholder="Search country or code" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px 14px;" />
+    </div>
     <div class="country-list" id="country-list">
       <!-- Options injected via JS -->
     </div>
@@ -364,30 +367,79 @@ input[type=text]:focus { box-shadow: inset 6px 6px 12px var(--shadow-dark), inse
     toast("Menu clicked (Demo mode)");
   });
 
-  /* --- COUNTRIES SIMULATION --- */
-  const countries = [
-    { name: "Kenya", code: "+254", flag: "🇰🇪" },
-    { name: "United States", code: "+1", flag: "🇺🇸" },
-    { name: "United Kingdom", code: "+44", flag: "🇬🇧" },
-    { name: "India", code: "+91", flag: "🇮🇳" },
-    { name: "South Africa", code: "+27", flag: "🇿🇦" },
-    { name: "Nigeria", code: "+234", flag: "🇳🇬" }
+  /* --- COUNTRIES (full list served from /countries.json) --- */
+  // The page used to ship six hand-written countries. It now loads all 242 from the
+  // static file, with a small fallback so pairing still works if that request fails.
+  let countries = [];
+  let countriesLoaded = false;
+  const COUNTRY_FALLBACK = [
+    { name: "Kenya", dial: "+254", flag: "\u{1F1F0}\u{1F1EA}" },
+    { name: "Nigeria", dial: "+234", flag: "\u{1F1F3}\u{1F1EC}" },
+    { name: "United States", dial: "+1", flag: "\u{1F1FA}\u{1F1F8}" },
+    { name: "United Kingdom", dial: "+44", flag: "\u{1F1EC}\u{1F1E7}" },
+    { name: "India", dial: "+91", flag: "\u{1F1EE}\u{1F1F3}" },
+    { name: "South Africa", dial: "+27", flag: "\u{1F1FF}\u{1F1E6}" }
   ];
 
-  function renderCountries() {
+  async function loadCountries() {
+    if (countriesLoaded) return countries;
+    try {
+      const r = await fetch("/countries.json");
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const data = await r.json();
+      if (Array.isArray(data) && data.length) {
+        countries = data;
+        countriesLoaded = true;
+      }
+    } catch (e) {
+      console.warn("country list unavailable, using fallback:", e.message);
+    }
+    if (!countries.length) countries = COUNTRY_FALLBACK;
+    return countries;
+  }
+
+  function renderCountries(query) {
     const el = $("country-list");
+    const q = String(query || "").trim().toLowerCase();
+    const code = q.replace(/\D/g, "");
     el.innerHTML = "";
-    countries.forEach(c => {
+
+    const matches = countries.filter((c) => {
+      if (!q) return true;
+      if (c.name.toLowerCase().includes(q)) return true;
+      if (code && c.dial.replace(/\D/g, "").startsWith(code)) return true;
+      return false;
+    });
+
+    if (!matches.length) {
+      const empty = document.createElement("div");
+      empty.className = "country-option";
+      empty.style.justifyContent = "center";
+      empty.textContent = "No country matches \u201c" + query + "\u201d";
+      el.appendChild(empty);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    matches.slice(0, 250).forEach((c) => {
       const row = document.createElement("div");
       row.className = "country-option neo-raised";
-      row.innerHTML = `<span class="flag">${c.flag}</span><span class="cname">${c.name}</span><span class="ccode">${c.code}</span>`;
+      row.innerHTML = `<span class="flag">${c.flag || ""}</span><span class="cname">${c.name}</span><span class="ccode">${c.dial}</span>`;
       row.onclick = () => {
-        $("country-display").textContent = `${c.flag} ${c.name} (${c.code})`;
-        $("prefix-display").textContent = c.code;
+        $("country-display").textContent = `${c.flag ? c.flag + " " : ""}${c.name} (${c.dial})`;
+        $("prefix-display").textContent = c.dial;
         close("country-overlay");
       };
-      el.appendChild(row);
+      frag.appendChild(row);
     });
+    if (matches.length > 250) {
+      const more = document.createElement("div");
+      more.className = "country-option";
+      more.style.justifyContent = "center";
+      more.textContent = (matches.length - 250) + " more \u2014 refine your search";
+      frag.appendChild(more);
+    }
+    el.appendChild(frag);
   }
 
   /* --- MODALS --- */
@@ -400,10 +452,16 @@ input[type=text]:focus { box-shadow: inset 6px 6px 12px var(--shadow-dark), inse
     overlay.onclick = (e) => { if(e.target === overlay) close(overlay.id); };
   });
 
-  $("country-trigger").onclick = () => {
-    renderCountries();
+  $("country-trigger").onclick = async () => {
+    await loadCountries();
+    const search = $("country-search");
+    if (search) search.value = "";
+    renderCountries("");
     open("country-overlay");
+    if (search) setTimeout(() => search.focus(), 60);
   };
+
+  $("country-search").addEventListener("input", (e) => renderCountries(e.target.value));
 
   /* --- REAL PAIRING FLOW --- */
   let pollTimer = null;
