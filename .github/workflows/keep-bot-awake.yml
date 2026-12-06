@@ -1,0 +1,50 @@
+name: keep-bot-awake
+
+# InstaBox free machines auto-pause after 30 minutes with no activity, and a public-port
+# request counts as activity. This ping is what keeps the bot running between run caps.
+# It cannot extend the 480-minute free-tier run cap or skip the max-run cooldown; those
+# are platform limits, so a failed attempt is a warning, not a broken build.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: keep-awake
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Ping /health
+        env:
+          # Update the secret if the machine is ever rebuilt and the URL changes.
+          APP_URL: ${{ secrets.APP_URL || 'https://3001-agrez56gefl375ufwi7lrlohui.instabox.tech' }}
+        run: |
+          set -u
+          for attempt in 1 2 3; do
+            code=$(curl -s -o /tmp/health -w '%{http_code}' -m 45 "$APP_URL/health" || echo 000)
+            echo "attempt $attempt -> HTTP $code"
+            case "$code" in
+              200)
+                cat /tmp/health; echo
+                exit 0
+                ;;
+              409|503|000)
+                # 409 = max-run cooldown, 503 = still waking, 000 = timeout
+                sleep 30
+                ;;
+              *)
+                echo "::warning::unexpected status $code"
+                exit 0
+                ;;
+            esac
+          done
+          echo "::warning::bot not answering after 3 attempts - free-tier cooldown or process down"
+          exit 0
