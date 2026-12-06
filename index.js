@@ -561,6 +561,41 @@ function withSession(sock, fn) {
   return S.runWithSession(wa, fn);
 }
 
+// ── Fake status quote plumbing ────────────────────────────────────────────────
+// FAKE_STATUS=off disables it without a code change. The quote is built once and
+// reused: statusQuote() re-encodes nothing after the first call, but there is no
+// reason to rebuild the object per message either.
+const FAKE_STATUS_ENABLED = String(process.env.FAKE_STATUS || 'on').toLowerCase() !== 'off';
+let _statusModPromise = null;
+let _statusQuoteCache = null;
+
+async function withFakeStatus(jid, content, options) {
+  try {
+    if (!FAKE_STATUS_ENABLED) return options;
+    if (!content || typeof content !== 'object' || Array.isArray(content)) return options;
+    if (content.__noFakeStatus === true) return options;
+    // Reactions, revokes and receipts must not carry a quote: WhatsApp drops or
+    // mis-threads them when they do.
+    if (content.react || content.delete || content.protocolMessage || content.readReceipt) return options;
+    // Posting to a status must not quote one.
+    if (String(jid) === 'status@broadcast') return options;
+    // A handler that already quoted a status keeps its own (the menu does this).
+    const existing = options && options.quoted;
+    if (existing && existing.key && existing.key.remoteJid === 'status@broadcast') return options;
+
+    if (!_statusModPromise) _statusModPromise = import('./alexa/lib/status.js');
+    const mod = await _statusModPromise;
+    if (!_statusQuoteCache) {
+      _statusQuoteCache = await mod.statusQuote(settings.BOT_NAME || 'ALEXA XMD');
+    }
+    return { ...(options || {}), quoted: _statusQuoteCache };
+  } catch (err) {
+    // A broken quote must never block a reply.
+    logError('STATUS-QUOTE', err.message);
+    return options;
+  }
+}
+
 async function startWhatsApp(sessionId, telegramChatId = null, pairPhone = null, tgUserId = null, pairingCodeCallback = null, webPairId = null) {
   const dir = sessionDir(sessionId);
   ensureDir(dir);
@@ -593,7 +628,14 @@ async function startWhatsApp(sessionId, telegramChatId = null, pairPhone = null,
   // Every outgoing text/caption goes through the styler so replies match the menu typography.
   // Links and @mentions are preserved by the styler itself.
   const _rawSend = sock.sendMessage.bind(sock);
-  sock.sendMessage = (jid, content, options) => {
+
+  // ── Fake WhatsApp status quote on every reply ──────────────────────────────
+  // Quoting a status@broadcast key makes each reply render as if it were answering
+  // a status, which is the look the Pixel reference uses. Doing it here — in the one
+  // wrapper every send already passes through — means individual command handlers do
+  // not have to opt in.
+  sock.sendMessage = async (jid, content, options = {}) => {
+    options = await withFakeStatus(jid, content, options);
     if (content && typeof content === 'object' && !Array.isArray(content)) {
       const next = { ...content };
       const plain = next.__plain === true; // opt-out, used by templates that ship their own glyphs
