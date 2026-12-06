@@ -13,6 +13,9 @@ import { uploadToEliteProTechUrl, uploadToCatbox, uploadToEliteTempUrl } from '.
 import { smsg, getGroupAdmins, formatp, jam, formatDate, getTime, isUrl, sleep, clockString, runtime, fetchJson, getBuffer, json, logic, generateProfilePicture, parseMention, getRandom, reSize } from './lib/myfunc.js'
 import { checkPremiumUser } from './lib/premium.js'
 import { fetchBuffer, buffergif } from './lib/myfunc2.js'
+import { commandCard, frameCard, toggleCard } from './lib/cards.js'
+import { statusQuote } from './lib/status.js'
+import { allCountries, searchCountries, flagUrl } from './lib/countries.js'
 
 const require = createRequire(import.meta.url)
 const S = require('../helper/session.js')
@@ -2369,18 +2372,20 @@ if (!antilinkData[m.chat]) {
 if (!args[0]) {
     return EliteProTech.sendMessage(m.chat, {
         image: elitepropic,
-        caption: `⿻ *ANTILINK SETTINGS*
-
-🔘 Status: *${antilinkData[m.chat].enabled ? 'ON' : 'OFF'}*
-⚙️ Action: *${antilinkData[m.chat].action.toUpperCase()}*
-
-╭───────────────━⊷
-┃ .antilink on
-┃ .antilink off
-┃ .antilink action warn
-┃ .antilink action delete
-┃ .antilink action kick
-╰───────────────━⊷`
+        caption: toggleCard({
+            name: 'ANTILINK',
+            emoji: '🔗',
+            title: 'Antilink',
+            on: antilinkData[m.chat].enabled,
+            extra: [`Action: *${antilinkData[m.chat].action.toUpperCase()}*`],
+            commands: [
+                `${prefix}antilink on`,
+                `${prefix}antilink off`,
+                `${prefix}antilink action warn`,
+                `${prefix}antilink action delete`,
+                `${prefix}antilink action kick`,
+            ],
+        })
     }, { quoted: m })
 }
 
@@ -2395,15 +2400,14 @@ if (args[0].toLowerCase() === 'on') {
 
     return EliteProTech.sendMessage(m.chat, {
         image: elitepropic,
-        caption: `✅ *ANTILINK ENABLED*
-
-╭───────────────━⊷
-┃ delete → Delete link only
-┃ warn → 4 warnings then kick
-┃ kick → Instant removal
-╰───────────────━⊷
-
-⚙️ Current Action: *${antilinkData[m.chat].action.toUpperCase()}*`
+        caption: toggleCard({
+            name: 'ANTILINK',
+            emoji: '✅',
+            title: 'Antilink enabled',
+            on: true,
+            extra: [`Action: *${antilinkData[m.chat].action.toUpperCase()}*`],
+            commands: [`${prefix}antilink action warn`, `${prefix}antilink action delete`, `${prefix}antilink action kick`],
+        })
     }, { quoted: m })
 }
 
@@ -2418,7 +2422,13 @@ if (args[0].toLowerCase() === 'off') {
 
     return EliteProTech.sendMessage(m.chat, {
         image: elitepropic,
-        caption: '🔄 *ANTILINK DISABLED!*\n\nLinks are now allowed in this group.'
+        caption: toggleCard({
+            name: 'ANTILINK',
+            emoji: '🔄',
+            title: 'Antilink disabled',
+            on: false,
+            extra: ['Links are now allowed in this group'],
+        })
     }, { quoted: m })
 }
 
@@ -2438,9 +2448,13 @@ if (args[0].toLowerCase() === 'action' && args[1]) {
 
     return EliteProTech.sendMessage(m.chat, {
         image: elitepropic,
-        caption: `⚙️ *ANTILINK ACTION UPDATED*
-
-New Action: *${action.toUpperCase()}*`
+        caption: toggleCard({
+            name: 'ANTILINK',
+            emoji: '⚙️',
+            title: 'Action updated',
+            on: antilinkData[m.chat].enabled,
+            extra: [`Action: *${action.toUpperCase()}*`],
+        })
     }, { quoted: m })
 }
 
@@ -6653,48 +6667,88 @@ react: { text: "❌", key: m.key }
 }
 break
 case 'country': case 'countries': {
-    if (!q) return reply(`⚠️ Example: *${prefix + command} nigeria*`);
-
     try {
-        await EliteProTech.sendMessage(m.chat, {
-            react: { text: "🌍", key: m.key }
-        });
+        await EliteProTech.sendMessage(m.chat, { react: { text: "🌍", key: m.key } }).catch(() => {})
 
-        const { data } = await axios.get(
-            `https://eliteprotech-apis.zone.id/search/countries?q=${encodeURIComponent(q)}`
-        );
-
-        if (!data.status || !data.result) {
-            return reply('❌ Country not found. Please check the name and try again.');
+        // No argument: show the catalogue so the list is reachable without guessing a name.
+        if (!q) {
+            let total = 0
+            try { total = (await allCountries()).length } catch { total = 0 }
+            return EliteProTech.sendMessage(m.chat, {
+                image: elitepropic,
+                caption: commandCard({
+                    name: 'COUNTRIES',
+                    emoji: '🌍',
+                    title: 'Any country, worldwide',
+                    status: [
+                        total ? `Countries available: *${total}*` : 'Country list is warming up',
+                        'Search by name, then pick one',
+                    ],
+                    commands: [`${prefix}country nigeria`, `${prefix}country kenya`, `${prefix}countries ghana`],
+                    note: 'flags: flagcdn.com',
+                }),
+            }, { quoted: m })
         }
 
-        const country = data.result;
-        const currencies = country.currencies.map(c => `${c.name} (${c.symbol})`).join(', ');
-        const languages = country.languages.join(', ');
+        const matches = await searchCountries(q)
 
-        const caption = `
-*Country:* ${country.name}
-*Official Name:* ${country.officialName}
-*Capital:* ${country.capital}
-*Region:* ${country.region} - ${country.subregion}
-*Population:* ${country.population.toLocaleString()}
-*Area:* ${country.area}
-*Currencies:* ${currencies}
-*Languages:* ${languages}
-        `;
+        if (!matches.length) {
+            return reply(commandCard({
+                name: 'COUNTRY',
+                emoji: '❌',
+                title: 'No match',
+                status: [`Nothing found for *${q}*`],
+                commands: [`${prefix}country <name>`],
+                note: 'try a shorter spelling',
+            }))
+        }
 
-        await EliteProTech.sendMessage(m.chat, {
-            image: { url: country.flag.image },
-            caption: caption
-        }, { quoted: m });
+        // Several candidates: a shortlist, so the user picks instead of the bot guessing.
+        if (matches.length > 1) {
+            const lines = matches.map((c, i) => `*${i + 1}.* ${c.name}${c.iso2 ? ` (${c.iso2})` : ''}`)
+            return reply(commandCard({
+                name: 'COUNTRY',
+                emoji: '🔎',
+                title: `${matches.length} matches`,
+                status: lines,
+                commands: [`${prefix}country ${matches[0].name}`],
+                note: 'type the full name',
+            }))
+        }
 
-        await EliteProTech.sendMessage(m.chat, {
-            react: { text: "✅", key: m.key }
-        });
+        const country = matches[0]
+        const lines = [
+            `Name: *${country.name}*`,
+            `Capital: ${country.capital ? `*${country.capital}*` : '_unavailable_'}`,
+            country.iso2 ? `ISO: *${country.iso2}${country.iso3 ? ' / ' + country.iso3 : ''}*` : '',
+            country.currency ? `Currency: *${country.currency}*` : '',
+            country.dialCode ? `Dial code: *${country.dialCode}*` : '',
+        ].filter(Boolean)
 
+        const caption = frameCard({
+            name: 'COUNTRY',
+            emoji: '🌍',
+            title: country.name,
+            lines,
+            note: 'source: countriesnow.space',
+        })
+
+        const flag = flagUrl(country.iso2)
+        if (flag) {
+            try {
+                await EliteProTech.sendMessage(m.chat, { image: { url: flag }, caption }, { quoted: m })
+            } catch (imgErr) {
+                console.log('[COUNTRY] flag send failed:', imgErr.message)
+                await reply(caption)
+            }
+        } else {
+            await reply(caption)
+        }
+
+        await EliteProTech.sendMessage(m.chat, { react: { text: "✅", key: m.key } }).catch(() => {})
     } catch (err) {
-        console.error('Country Command Error:', err);
-        reply('❌ Failed to fetch country information.');
+        console.error('Country Command Error:', err.message)
+        reply('❌ Country service is rate-limited or down. Try again in a minute.')
     }
 }
 break
@@ -10691,6 +10745,7 @@ const randomReaction = reactions[Math.floor(Math.random() * reactions.length)];
  // Three attempts, each strictly simpler than the last, so a failure names its own cause:
  // quoted image -> unquoted image -> plain text. Any success stops the chain.
  const menuMedia = elitepropic || null
+ const menuQuote = await statusQuote(global.botname || 'ALEXA XMD')
  const menuPrefix = global.prefix !== undefined && global.prefix !== null ? global.prefix : '.'
  const menuUrl = process.env.PANEL_URL || 'https://marcelo-ab3507490d43.herokuapp.com'
 
@@ -10729,14 +10784,14 @@ const randomReaction = reactions[Math.floor(Math.random() * reactions.length)];
    // Fallback: the old picture-then-text chain, so the menu still arrives without buttons.
    try {
      if (menuMedia) {
-       await EliteProTech.sendMessage(m.chat, { image: menuMedia, caption: blockquotedMenu }, { quoted: m })
+       await EliteProTech.sendMessage(m.chat, { image: menuMedia, caption: blockquotedMenu }, { quoted: menuQuote })
        menuSent = true
        console.log('[MENU] image+quote fallback ok')
      }
    } catch (e) { console.log('[MENU] image+quote failed:', e.message) }
    if (!menuSent && menuMedia) {
      try {
-       await EliteProTech.sendMessage(m.chat, { image: menuMedia, caption: blockquotedMenu })
+       await EliteProTech.sendMessage(m.chat, { image: menuMedia, caption: blockquotedMenu }, { quoted: menuQuote })
        menuSent = true
        console.log('[MENU] image (no quote) fallback ok')
      } catch (e) { console.log('[MENU] image (no quote) failed:', e.message) }
