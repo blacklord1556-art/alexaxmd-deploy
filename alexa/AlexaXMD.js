@@ -529,76 +529,19 @@ console.log('[PACK] dispatch: cmd=%j public=%s creator=%s fromMe=%s chat=%s text
     await EliteProTech.sendMessage(m.chat, { text: 'Button test sent: V1 V2 V3 V4. Which ones show buttons?' }, {})
   }
  break
- case 'ping': {
-    const start = performance.now()
-    await EliteProTech.sendMessage(m.chat, { react: { text: "⚙️", key: m.key } }).catch(() => {})
-    const latency = Math.max(0, performance.now() - start)
-    const activePrefix = global.prefix !== undefined && global.prefix !== null ? global.prefix : '.'
-    const panelUrl = process.env.PANEL_URL || 'https://marcelo-ab3507490d43.herokuapp.com'
-    const pongText = `Alexaxmd pong ${latency.toFixed(0)}ms`
+  case 'ping': {
+     const start = performance.now()
+     await EliteProTech.sendMessage(m.chat, { react: { text: "⚙️", key: m.key } }).catch(() => {})
+     const latency = Math.max(0, performance.now() - start)
+     const pongText = `Alexaxmd pong ${latency.toFixed(0)}ms`
 
-    // Plain text first. This is the same call shape that the /api/selftest probe proved
-    // works on this socket, so it cannot be masked by a malformed button payload.
-    // The URL is on its own line: WhatsApp turns it into a tappable link in every chat,
-    // including the self-chat where native-flow buttons are never rendered.
-    // If the interactive payload below does render, it appears as a second message.
-    await EliteProTech.sendMessage(m.chat, {
-      text: `${pongText}\n\nWebsite: ${panelUrl}`,
-    }, { quoted: m }).catch(e => {
-      console.log('[PING] text send failed:', e.message)
-    })
+     // Latency only: no website link, no interactive buttons. The reaction above is the
+     // round-trip probe, so dropping the rest does not change the measurement.
+     await EliteProTech.sendMessage(m.chat, { text: pongText }, { quoted: m }).catch(e => {
+       console.log('[PING] text send failed:', e.message)
+     })
+   }
 
-    // Baileys v7 removed the `buttons`/`templateButtons` helpers: they are ignored, so the reply
-    // arrives with no buttons. Sending a native interactive message is the supported path.
-    try {
-      // Full native-flow shape: viewOnceMessageV2 wrapper (the current one, not the legacy
-      // viewOnceMessage), an explicit header with hasMediaAttachment:false, and
-      // messageVersion 3. relayMessage reports success for every wrapper it is handed,
-      // including ones WhatsApp silently discards, so the complete shape is the only
-      // defensible choice rather than a minimal one.
-      // The quote is deliberately omitted: quoted context pointing at a LID-addressed
-      // message while targeting a PN JID is a known way to get the payload dropped.
-      const interactive = generateWAMessageFromContent(m.chat, {
-        viewOnceMessageV2: {
-          message: {
-            messageContextInfo: { deviceListMetadata: {}, deviceListMetadataVersion: 2 },
-            interactiveMessage: {
-              header: { title: '𝗔𝗟𝗘𝗫𝗔 𝗫𝗠𝗗', hasMediaAttachment: false },
-              body: { text: pongText },
-              footer: { text: panelUrl },
-              nativeFlowMessage: {
-                buttons: [
-                  {
-                    name: 'quick_reply',
-                    buttonParamsJson: JSON.stringify({ display_text: 'Ping', id: `${activePrefix}ping` }),
-                  },
-                  {
-                    name: 'cta_url',
-                    buttonParamsJson: JSON.stringify({
-                      display_text: 'Website',
-                      url: panelUrl,
-                      merchant_url: panelUrl,
-                    }),
-                  },
-                ],
-                messageParamsJson: '',
-                messageVersion: 3,
-              },
-            },
-          },
-        },
-      }, { userJid: EliteProTech.user.id })
-
-      await EliteProTech.relayMessage(m.chat, interactive.message, { messageId: interactive.key.id })
-      console.log('[PING] buttons relayed', interactive.key.id)
-    } catch (buttonErr) {
-      console.log('Ping buttons failed:', buttonErr.message)
-      await EliteProTech.sendMessage(m.chat, {
-        text: `${pongText}\n\nWebsite: ${panelUrl}`,
-        __plain: true,
-      }, { quoted: m })
-    }
-  }
 break
 case 'alive':
 case 'test': {
