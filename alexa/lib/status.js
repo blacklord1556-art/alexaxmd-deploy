@@ -14,6 +14,12 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createRequire } from 'node:module'
+
+// helper/style.js is CommonJS at the project root; reuse its map so the status
+// caption matches the typography of every other reply.
+const require = createRequire(import.meta.url)
+const { stylize } = require('../../helper/style.js')
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const PIC = path.join(__dirname, '..', 'database', 'elitepropic.jpg')
@@ -57,7 +63,8 @@ export function resetStatusQuote() {
  */
 export async function statusQuote(name = 'VARNOX XMD') {
   const key = { fromMe: false, participant: '0@s.whatsapp.net', remoteJid: 'status@broadcast' }
-  const caption = String(name || 'VARNOX XMD').replace(/[\r\n]+/g, ' ').trim() || 'VARNOX XMD'
+  const plain = String(name || 'VARNOX XMD').replace(/[\r\n]+/g, ' ').trim() || 'VARNOX XMD'
+  const caption = stylize(plain)
   let thumb = null
   try {
     thumb = await loadThumb()

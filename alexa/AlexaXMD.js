@@ -591,7 +591,7 @@ END:VCARD`
     const memUsage = process.memoryUsage()
     const mb = (bytes) => (bytes / 1024 / 1024).toFixed(2)
 
-    const aliveText = `🤖 *𝗔𝗟𝗘𝗫𝗔𝗫𝗠𝗗 is Alive!*
+    const aliveText = `🤖 *𝗩𝗔𝗥𝗡𝗢𝗫𝗫𝗠𝗗 is Alive!*
 *⌜ System Info ⌟*
 
 *▧ Speed :* ${speedMs.toFixed(4)} ms
@@ -603,7 +603,6 @@ END:VCARD`
 
     await EliteProTech.sendMessage(m.chat, {
       text: aliveText,
-      __plain: true,
       contextInfo: {
         forwardingScore: 999,
         isForwarded: true,
