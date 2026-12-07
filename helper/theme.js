@@ -1,5 +1,5 @@
 // ============================================================
-//   helper/theme.js  —  console theme (ALEXAXMD)
+//   helper/theme.js  —  console theme (VARNOXXMD)
 //   Look & feel matched to blacklorddev15/Alexaxmd:
 //   cyan brand tag, gray keys, ◆ section headings, ✓ ! × statuses,
 //   box-drawing startup report, •ON / •OFF toggles.
@@ -9,7 +9,7 @@
 const os    = require('os');
 const chalk = require('chalk');
 
-const BRAND   = '𝘼𝙇𝙀𝙓𝘼 𝙓𝙈𝘿';
+const BRAND   = '𝙑𝘼𝙍𝙉𝙊𝙓 𝙓𝙈𝘿';
 let VERSION = '4.0.0';
 try { VERSION = require('../settings').BOT_VERSION || require('../package.json').version || '4.0.0'; } catch {}
 const WIDTH   = 62;
@@ -92,7 +92,7 @@ function togglePair(a, av, b, bv) {
 }
 
 /**
- * Print the ALEXAXMD startup report.
+ * Print the VARNOXXMD startup report.
  * @param {object} d  data: platform,node,time,startup,prefix,mode,owner,commands,
  *                    sessions,panel,telegram,toggles,whatsapp,account,databases
  */

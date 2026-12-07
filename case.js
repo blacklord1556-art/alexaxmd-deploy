@@ -73,7 +73,7 @@ function loadPlugins() {
 loadPlugins();
 
 // ════════════════════════════════════════════════════════════
-//   ALEXAXMD COMMAND PACK  (alexa/ — ESM, loaded on first use)
+//   VARNOXXMD COMMAND PACK  (alexa/ — ESM, loaded on first use)
 // ════════════════════════════════════════════════════════════
 const { pathToFileURL } = require('url');
 
@@ -100,7 +100,7 @@ async function loadElitePack() {
     const pack   = await import(alexaPath('AlexaXMD.js'));
     eliteSmsg    = myfunc.smsg;
     eliteHandler = pack.default;
-    console.log('[ ALEXAXMD ] Command pack loaded');
+    console.log('[ VARNOXXMD ] Command pack loaded');
     return eliteHandler;
   })();
 
@@ -520,7 +520,7 @@ async function handleMessage(sock, m, chatMeta = {}) {
     const handled = await runElitePack(sock, m, { prefix: storedPrefix, mode, waNum });
     if (handled) return;
   } catch (e) {
-    logError('ALEXAXMD', e.message);
+    logError('VARNOXXMD', e.message);
   }
 }
 

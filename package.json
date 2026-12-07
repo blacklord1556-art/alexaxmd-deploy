@@ -1,13 +1,13 @@
 {
   "name": "alexaxmd",
   "version": "4.0.0",
-  "description": "ALEXAXMD \u2014 Telegram panel + WhatsApp (Baileys) engine with per-session state",
+  "description": "VARNOXXMD \u2014 Telegram panel + WhatsApp (Baileys) engine with per-session state",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js"
   },
-  "author": "ALEXAXMD",
+  "author": "VARNOXXMD",
   "license": "MIT",
   "engines": {
     "node": "22.x"

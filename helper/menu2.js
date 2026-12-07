@@ -141,7 +141,7 @@ function generateSimpleMenu(pushname, botname, version, isOwner = false, botNumb
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>${esc(botname || 'Alexa xmv')}</title>
+<title>${esc(botname || 'Varnox Xmd')}</title>
 <style>
     *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     html,body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
@@ -270,14 +270,14 @@ function generateSimpleMenu(pushname, botname, version, isOwner = false, botNumb
     <div class="lock">
         <div class="bigclock" id="bigclock">--:--</div>
         <div class="date">${date}</div>
-        <div class="brand">${esc(botname || 'Alexa xmv')}</div>
+        <div class="brand">${esc(botname || 'Varnox Xmd')}</div>
         <div class="user">${esc(pushname || 'User')}<span class="badge">${isOwner ? 'OWNER' : 'USER'}</span></div>
     </div>
 
     <div class="homegrid" id="homeGrid"></div>
 
     <div class="hint">TAP AN APP TO UNLOCK</div>
-    <div class="footer">Powered by ${esc(botname || 'Alexa XMD')} · v${esc(version)}</div>
+    <div class="footer">Powered by ${esc(botname || 'Varnox Xmd')} · v${esc(version)}</div>
 
     <div class="sheet" id="sheet">
         <div class="sheet-head">

@@ -55,9 +55,9 @@ export function resetStatusQuote() {
  * Build a quoted-object for sendMessage(). Never throws: on any failure it
  * returns the text-only form, which still renders as a status quote.
  */
-export async function statusQuote(name = 'ALEXA XMD') {
+export async function statusQuote(name = 'VARNOX XMD') {
   const key = { fromMe: false, participant: '0@s.whatsapp.net', remoteJid: 'status@broadcast' }
-  const caption = String(name || 'ALEXA XMD').replace(/[\r\n]+/g, ' ').trim() || 'ALEXA XMD'
+  const caption = String(name || 'VARNOX XMD').replace(/[\r\n]+/g, ' ').trim() || 'VARNOX XMD'
   let thumb = null
   try {
     thumb = await loadThumb()

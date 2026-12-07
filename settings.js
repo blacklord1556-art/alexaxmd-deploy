@@ -8,7 +8,7 @@ module.exports = {
   // ──────────────────────────────────────────────────────────
   TELEGRAM_TOKEN:      process.env.TELEGRAM_TOKEN      || '',
   OWNER_TELEGRAM_ID:   process.env.OWNER_TELEGRAM_ID   || '',
-  OWNER_NAME:          process.env.OWNER_NAME          || 'ALEXA XMD',
+  OWNER_NAME:          process.env.OWNER_NAME          || 'VARNOX XMD',
   SUDO_NUMBER:         process.env.SUDO_NUMBER         || '',
 
   // ──────────────────────────────────────────────────────────
@@ -29,7 +29,7 @@ module.exports = {
   // ──────────────────────────────────────────────────────────
   //   BOT METADATA
   // ──────────────────────────────────────────────────────────
-  BOT_NAME:            process.env.BOT_NAME            || '𝘼𝙇𝙀𝙓𝘼 𝙓𝙈𝘿',
+  BOT_NAME:            process.env.BOT_NAME            || '𝙑𝘼𝙍𝙉𝙊𝙓 𝙓𝙈𝘿',
   BOT_VERSION:         process.env.BOT_VERSION         || '4.0.0',
   COMPANY:             process.env.COMPANY             || ' Incorporative',
   CREDITS:             process.env.CREDITS             || '',

@@ -91,7 +91,7 @@ function logMessage(m, chatMeta = {}) {
     }
     if (title.length > 30) title = title.slice(0, 30) + '…';
 
-    // ── Build box (ALEXAXMD theme) ──
+    // ── Build box (VARNOXXMD theme) ──
     console.log(T.boxTitle(title));
     console.log(T.boxRow('Type',    icon + ' ' + type));
     console.log(T.boxRow('Time',    now));

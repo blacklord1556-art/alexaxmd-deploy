@@ -1,4 +1,4 @@
-# ALEXA XMD deployment
+# VARNOX XMD deployment
 
 ## Website pairing
 

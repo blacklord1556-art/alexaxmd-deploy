@@ -1,7 +1,7 @@
 // ============================================================
 //   helper/quiet.js
 //   Keeps the console clean: hides Baileys/libsignal session-noise
-//   (the same filter the ALEXAXMD reference console uses).
+//   (the same filter the VARNOXXMD reference console uses).
 //   Require once, as early as possible.
 // ============================================================
 'use strict';

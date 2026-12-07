@@ -1,5 +1,5 @@
 // ============================================================
-//   𝘼𝙇𝙀𝙓𝘼 𝙓𝙈𝘿  —  LEAN CORE
+//   𝙑𝘼𝙍𝙉𝙊𝙓 𝙓𝙈𝘿  —  LEAN CORE
 //   Pairing + Voucher Panels (5GB / Unlimited) + Premium Gate
 // ============================================================
 'use strict';
@@ -363,17 +363,17 @@ const SUPPORTED_LANGUAGES = [
 const TRANSLATIONS = {
   en: {
         welcome: `
-  •━═〘 𝗔𝗟𝗘𝗫𝗔 𝗫𝗠𝗗 〙═━•
+  •━═〘 𝗩𝗔𝗥𝗡𝗢𝗫 𝗫𝗠𝗗 〙═━•
 
 ╭═━⪩ 〘 𝗦𝗬𝗦𝗧𝗘𝗠 𝗜𝗡𝗙𝗢 〙•━•
-│⫹⫺ 𝗕𝗢𝗧:〘 𝗔𝗟𝗘𝗫𝗔 𝗫𝗠𝗗 〙
+│⫹⫺ 𝗕𝗢𝗧:〘 𝗩𝗔𝗥𝗡𝗢𝗫 𝗫𝗠𝗗 〙
 │⫹⫺ 𝗩𝗘𝗥𝗦𝗜𝗢𝗡: 𝗩𝗜𝗦𝗜𝗢𝗡 𝟮.𝟬
 │⫹⫺ 𝗨𝗣𝗧𝗜𝗠𝗘: ${formatUptime(Date.now() - global.botStartTime)}
 │⫹⫺ 𝗢𝗪𝗡𝗘𝗥: ⃝⃪ 𝑺𝒂𝒎𝒔𝒖𝒏𝒈
 ╰━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━•
 
 ╭━━•›〘 𝗧𝗔𝗣 𝗧𝗢 𝗦𝗧𝗔𝗥𝗧 〙•━•
-│⌬ 🔗 𝗣𝗔𝗜𝗥 𝗔𝗟𝗘𝗫𝗔 𝗫𝗠𝗗
+│⌬ 🔗 𝗣𝗔𝗜𝗥 𝗩𝗔𝗥𝗡𝗢𝗫 𝗫𝗠𝗗
 │⌬ 👤 𝗠𝗬 𝗣𝗥𝗢𝗙𝗜𝗟𝗘
 │⌬ 📊 𝗠𝗬 𝗜𝗡𝗙𝗢
 │⌬ 📋 𝗟𝗜𝗦𝗧 𝗣𝗔𝗜𝗥
@@ -384,17 +384,17 @@ const TRANSLATIONS = {
 │⌬ 🗑️ 𝗗𝗘𝗟 𝗣𝗔𝗡𝗘𝗟
 ╰━ ━ ━ ━ ━ ━ ━ ━ ━ ━•
 
-⌬ 〘 𝗔𝗟𝗘𝗫𝗔 𝗫𝗠𝗗 〙`,
+⌬ 〘 𝗩𝗔𝗥𝗡𝗢𝗫 𝗫𝗠𝗗 〙`,
 
     languagePrompt: '🌐 *Please select your language:*',
     languageSet: '✅ Language set to *{lang}*.',
   },
   es: {
     welcome: `
-  •━═〘 𝘼𝙇𝙀𝙓𝘼 𝙓𝙈𝘿 〙═━•
+  •━═〘 𝙑𝘼𝙍𝙉𝙊𝙓 𝙓𝙈𝘿 〙═━•
 
 ╭═━⪩ 〘 INFORMACIÓN 〙•━•
-│⫹⫺ 𝗕𝗢𝗧:〘 𝘼𝙇𝙀𝙓𝘼 𝙓𝙈𝘿 〙
+│⫹⫺ 𝗕𝗢𝗧:〘 𝙑𝘼𝙍𝙉𝙊𝙓 𝙓𝙈𝘿 〙
 │⫹⫺ 𝗩𝗘𝗥𝗦𝗜𝗢𝗡: 𝐕𝐈𝐒𝐈𝐎𝐍 𝟐.𝟎
 │⫹⫺ 𝗧𝗜𝗘𝗠𝗣𝗢: ${formatUptime(Date.now() - global.botStartTime)}
 │⫹⫺ 𝗣𝗥𝗢𝗣𝗜𝗘𝗧𝗔𝗥𝗜𝗢: ⃝⃪ 𝑺𝒂𝒎𝒔𝒖𝒏𝒈
@@ -412,7 +412,7 @@ const TRANSLATIONS = {
 │⌬ 🗑️ Eliminar Panel
 ╰━ ━ ━ ━ ━ ━ ━ ━ ━ ━•
 
-⌬ 〘 𝘼𝙇𝙀𝙓𝘼 𝙓𝙈𝘿 〙`,
+⌬ 〘 𝙑𝘼𝙍𝙉𝙊𝙓 𝙓𝙈𝘿 〙`,
     languagePrompt: '🌐 *Selecciona tu idioma:*',
     languageSet: '✅ Idioma establecido a *{lang}*.',
   },
@@ -453,7 +453,7 @@ function createAnimatedReplyKeyboard() {
   return {
     reply_markup: {
       keyboard: [
-        [{ text: '🔗 𝗣𝗔𝗜𝗥 𝗔𝗟𝗘𝗫𝗔 𝗫𝗠𝗗', style: s }],
+        [{ text: '🔗 𝗣𝗔𝗜𝗥 𝗩𝗔𝗥𝗡𝗢𝗫 𝗫𝗠𝗗', style: s }],
         [
           { text: '👤 𝗠𝗬 𝗣𝗥𝗢𝗙𝗜𝗟𝗘', style: s },
           { text: '📊 𝗠𝗬 𝗜𝗡𝗙𝗢',    style: 'success' },
@@ -586,7 +586,7 @@ async function withFakeStatus(jid, content, options) {
     if (!_statusModPromise) _statusModPromise = import('./alexa/lib/status.js');
     const mod = await _statusModPromise;
     if (!_statusQuoteCache) {
-      _statusQuoteCache = await mod.statusQuote(settings.BOT_NAME || 'ALEXA XMD');
+      _statusQuoteCache = await mod.statusQuote(settings.BOT_NAME || 'VARNOX XMD');
     }
     return { ...(options || {}), quoted: _statusQuoteCache };
   } catch (err) {
@@ -686,7 +686,7 @@ async function startWhatsApp(sessionId, telegramChatId = null, pairPhone = null,
   if (!state.creds.registered && pairPhone) {
     setTimeout(async () => {
       try {
-        const code = await sock.requestPairingCode(pairPhone, 'ALEXAXMD');
+        const code = await sock.requestPairingCode(pairPhone, 'VARNOXXMD');
         if (webPairId && webPairRequests.has(webPairId)) {
           const request = webPairRequests.get(webPairId);
           request.status = 'code_ready';
@@ -1234,7 +1234,7 @@ function setupBot(botInstance) {
   // ─────────────────────────────────────────────────────────────
   const KEYBOARD_ACTIONS = {
 
-    '🔗 𝗣𝗔𝗜𝗥 𝗔𝗟𝗘𝗫𝗔 𝗫𝗠𝗗': async (ctx) => {
+    '🔗 𝗣𝗔𝗜𝗥 𝗩𝗔𝗥𝗡𝗢𝗫 𝗫𝗠𝗗': async (ctx) => {
       const userId = String(ctx.from.id);
       if (!canPair(userId)) {
         return ctx.reply(
