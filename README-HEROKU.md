@@ -1,4 +1,4 @@
-# VARNOX XMD deployment
+# XEON XMD deployment
 
 ## Website pairing
 

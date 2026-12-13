@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>XEON XMD — API</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#141920; --line:#232b36; --text:#e7edf5; --muted:#8b98a9; --accent:#5eead4; --warn:#fbbf24; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 ui-sans-serif,-apple-system,Segoe UI,Roboto,sans-serif; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 48px 22px 90px; }
+  h1 { font-size: 30px; margin:0 0 6px; letter-spacing:-.02em; }
+  h2 { font-size: 18px; margin: 40px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+  p { color: var(--muted); margin: 8px 0; }
+  a { color: var(--accent); }
+  code { font-family: ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; }
+  pre { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; overflow-x:auto; margin:12px 0; }
+  .ep { display:flex; gap:10px; align-items:baseline; margin:18px 0 4px; flex-wrap:wrap; }
+  .verb { font-family:ui-monospace,Menlo,monospace; font-size:11px; font-weight:700; letter-spacing:.08em; padding:3px 8px; border-radius:5px; background:#0f3b36; color:var(--accent); }
+  .verb.post { background:#3b2a0f; color:var(--warn); }
+  .path { font-family:ui-monospace,Menlo,monospace; font-size:14px; }
+  .badge { font-size:11px; color:var(--muted); border:1px solid var(--line); padding:2px 7px; border-radius:20px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
+  th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  .note { border-left:3px solid var(--warn); background:#1c1a10; padding:12px 14px; border-radius:0 8px 8px 0; margin:16px 0; color:#e8dcc0; }
+  .kbd { background:var(--panel); border:1px solid var(--line); border-radius:5px; padding:1px 6px; font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>XEON XMD API</h1>
+  <p>HTTP access to the running bot. Every endpoint except the public status check needs an API key.</p>
+
+  <pre><code>BASE URL  https://3001-agrez56gefl375ufwi7lrlohui.instabox.tech</code></pre>
+
+  <h2>Authentication</h2>
+  <p>Send your key in either header:</p>
+  <pre><code>X-API-Key: vx_xxxxxxxxxxxxxxxx
+Authorization: Bearer vx_xxxxxxxxxxxxxxxx</code></pre>
+  <p>Keys are created on the server and shown once. Limits are per key: <code>60 requests/min</code>, and <code>10 messages/min</code> on the send endpoint.</p>
+
+  <h2>Endpoints</h2>
+
+  <div class="ep"><span class="verb">GET</span><span class="path">/health</span><span class="badge">public</span></div>
+  <p>Uptime check. Also serves as the wake-up call when the host is suspended.</p>
+  <pre><code>curl https://3001-agrez56gefl375ufwi7lrlohui.instabox.tech/health
+{"status":"alive","uptime":"0d 3h 12m","sessions":1}</code></pre>
+
+  <div class="ep"><span class="verb">GET</span><span class="path">/v1/me</span></div>
+  <p>Identity of the key you sent, plus its limit.</p>
+  <pre><code>curl -H "X-API-Key: $KEY" $BASE/v1/me
+{"name":"owner","createdAt":"2026-12-09T10:52:00.000Z","limitPerMin":60}</code></pre>
+
+  <div class="ep"><span class="verb">GET</span><span class="path">/v1/status</span></div>
+  <p>Bot name, version, uptime and how many WhatsApp sessions are connected.</p>
+  <pre><code>curl -H "X-API-Key: $KEY" $BASE/v1/status
+{"name":"XEON XMD","version":"4.0.0","uptime":"0d 3h 12m","sessions":1,"connected":true}</code></pre>
+
+  <div class="ep"><span class="verb">GET</span><span class="path">/v1/sessions</span></div>
+  <p>Linked numbers, masked. The full number is never returned.</p>
+  <pre><code>curl -H "X-API-Key: $KEY" $BASE/v1/sessions
+{"count":1,"sessions":[{"number":"254****478","connected":true}]}</code></pre>
+
+  <div class="ep"><span class="verb">GET</span><span class="path">/v1/countries?q=ken</span></div>
+  <p>All 242 countries, or a filtered subset by name or dial code.</p>
+  <pre><code>curl -H "X-API-Key: $KEY" "$BASE/v1/countries?q=ken"
+{"count":1,"countries":[{"name":"Kenya","iso2":"KE","dial":"+254","flag":"🇰🇪"}]}</code></pre>
+
+  <div class="ep"><span class="verb post">POST</span><span class="path">/v1/messages</span></div>
+  <p>Send a text message. <strong>Only numbers already linked to the bot are accepted</strong> — this endpoint is not an open gateway and returns <code>403 recipient_not_linked</code> for anything else.</p>
+  <pre><code>curl -X POST "$BASE/v1/messages" \
+  -H "X-API-Key: $KEY" -H "Content-Type: application/json" \
+  -d '{"to":"254184768478","text":"hello from the API"}'
+
+{"ok":true,"id":"3EB0...","to":"254****478"}</code></pre>
+
+  <h2>Errors</h2>
+  <table>
+    <tr><th>Status</th><th>Code</th><th>Meaning</th></tr>
+    <tr><td>401</td><td><code>unauthorized</code></td><td>Missing or unknown key</td></tr>
+    <tr><td>403</td><td><code>recipient_not_linked</code></td><td>Number is not paired with this bot</td></tr>
+    <tr><td>409</td><td><code>no_session</code></td><td>Bot is running but WhatsApp is disconnected</td></tr>
+    <tr><td>429</td><td><code>rate_limited</code></td><td>Over the per-minute limit; see <code>Retry-After</code></td></tr>
+    <tr><td>502</td><td><code>send_failed</code></td><td>WhatsApp rejected the message</td></tr>
+  </table>
+
+  <h2>Availability</h2>
+  <div class="note">
+    The bot runs on a free-tier host that caps each run at 480 minutes, then pauses for roughly two hours.
+    During that window every endpoint is unreachable and the host returns <code>409 machine_cooldown</code>
+    with the wake time. Treat this API as best-effort, not as an always-on integration target.
+  </div>
+
+  <h2>Pairing</h2>
+  <p>Link a WhatsApp number at <a href="/">the pairing page</a>. A linked number is what <code>/v1/messages</code> is allowed to reach.</p>
+
+</div>
+</body>
+</html>

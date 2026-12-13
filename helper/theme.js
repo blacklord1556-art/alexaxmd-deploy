@@ -1,5 +1,5 @@
 // ============================================================
-//   helper/theme.js  —  console theme (VARNOXXMD)
+//   helper/theme.js  —  console theme (XEONXMD)
 //   Look & feel matched to blacklorddev15/Alexaxmd:
 //   cyan brand tag, gray keys, ◆ section headings, ✓ ! × statuses,
 //   box-drawing startup report, •ON / •OFF toggles.
@@ -92,7 +92,7 @@ function togglePair(a, av, b, bv) {
 }
 
 /**
- * Print the VARNOXXMD startup report.
+ * Print the XEONXMD startup report.
  * @param {object} d  data: platform,node,time,startup,prefix,mode,owner,commands,
  *                    sessions,panel,telegram,toggles,whatsapp,account,databases
  */

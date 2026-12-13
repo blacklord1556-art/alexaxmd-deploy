@@ -1,4 +1,4 @@
-# VARNOX XMD
+# XEON XMD
 
 Self-hosted WhatsApp bot. Runs on an InstaBox machine under systemd from `/data/alexaxmd`,
 kept awake by three independent layers (on-box timers, a GitHub watcher, a Cloudflare Worker).

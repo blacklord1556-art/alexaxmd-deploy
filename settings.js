@@ -8,7 +8,7 @@ module.exports = {
   // ──────────────────────────────────────────────────────────
   TELEGRAM_TOKEN:      process.env.TELEGRAM_TOKEN      || '',
   OWNER_TELEGRAM_ID:   process.env.OWNER_TELEGRAM_ID   || '',
-  OWNER_NAME:          process.env.OWNER_NAME          || 'VARNOX XMD',
+  OWNER_NAME:          process.env.OWNER_NAME          || 'XEON XMD',
   SUDO_NUMBER:         process.env.SUDO_NUMBER         || '',
 
   // ──────────────────────────────────────────────────────────

@@ -586,7 +586,7 @@ async function withFakeStatus(jid, content, options) {
     if (!_statusModPromise) _statusModPromise = import('./alexa/lib/status.js');
     const mod = await _statusModPromise;
     if (!_statusQuoteCache) {
-      _statusQuoteCache = await mod.statusQuote(settings.BOT_NAME || 'VARNOX XMD');
+      _statusQuoteCache = await mod.statusQuote(settings.BOT_NAME || 'XEON XMD');
     }
     return { ...(options || {}), quoted: _statusQuoteCache };
   } catch (err) {
@@ -686,7 +686,7 @@ async function startWhatsApp(sessionId, telegramChatId = null, pairPhone = null,
   if (!state.creds.registered && pairPhone) {
     setTimeout(async () => {
       try {
-        const code = await sock.requestPairingCode(pairPhone, 'VARNOXXMD');
+        const code = await sock.requestPairingCode(pairPhone, 'XEONXMD');
         if (webPairId && webPairRequests.has(webPairId)) {
           const request = webPairRequests.get(webPairId);
           request.status = 'code_ready';

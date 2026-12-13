@@ -507,7 +507,7 @@ console.log('[PACK] dispatch: cmd=%j public=%s creator=%s fromMe=%s chat=%s text
     const ctx = { deviceListMetadata: {}, deviceListMetadataVersion: 2 }
     const flow = (label, extra = {}) => ({
       body: { text: label },
-      footer: { text: 'VARNOX XMD' },
+      footer: { text: 'XEON XMD' },
       nativeFlowMessage: { buttons: btnButtons, messageParamsJson: '', ...extra },
     })
     const btnVariants = [
@@ -515,7 +515,7 @@ console.log('[PACK] dispatch: cmd=%j public=%s creator=%s fromMe=%s chat=%s text
       ['V2 v1wrap', { viewOnceMessage: { message: { messageContextInfo: ctx, interactiveMessage: flow('V2 viewOnceMessage') } } }],
       ['V3 v2wrap', { viewOnceMessageV2: { message: { messageContextInfo: ctx, interactiveMessage: flow('V3 viewOnceMessageV2') } } }],
       ['V4 v3ver', { viewOnceMessageV2: { message: { messageContextInfo: ctx, interactiveMessage: {
-        header: { title: 'VARNOX XMD', hasMediaAttachment: false },
+        header: { title: 'XEON XMD', hasMediaAttachment: false },
         ...flow('V4 viewOnceMessageV2 + messageVersion 3', { messageVersion: 3 }),
       } } } }],
     ]
@@ -536,7 +536,7 @@ console.log('[PACK] dispatch: cmd=%j public=%s creator=%s fromMe=%s chat=%s text
      const start = performance.now()
      await EliteProTech.sendMessage(m.chat, { react: { text: "⚙️", key: m.key } }).catch(() => {})
      const latency = Math.max(0, performance.now() - start)
-     const pongText = `Varnox Xmd pong ${latency.toFixed(0)}ms`
+     const pongText = `Xeon Xmd pong ${latency.toFixed(0)}ms`
 
      // Latency only: no website link, no interactive buttons. The reaction above is the
      // round-trip probe, so dropping the rest does not change the measurement.
@@ -1072,7 +1072,7 @@ case 'ytmp3': {
         }
         if (video) {
             const body = `╭━━━━━━━━━
-┃ *VARNOX XMD MUSIC - DOWNLOADER*
+┃ *XEON XMD MUSIC - DOWNLOADER*
 
 > *ᴛɪᴛʟᴇ:* ${video.title}
 
@@ -1162,7 +1162,7 @@ case 'ytmp4': {
             videoThumb = video.thumbnail;
 
             const info = `╭━━━━━━━━━\n` +
-                `┃ *VARNOX XMD VIDEO - DOWNLOADER*\n\n` +
+                `┃ *XEON XMD VIDEO - DOWNLOADER*\n\n` +
                 `> *ᴛɪᴛʟᴇ:* ${video.title}\n\n` +
                 `┃ *ᴠɪᴇᴡꜱ:* ${video.views}\n` +
                 `┃ *ᴅᴜʀᴀᴛɪᴏɴ:* ${video.timestamp}\n` +
@@ -5176,7 +5176,7 @@ case 'poll': {
     break;
 }
 case 'panel': {
-    const coinMenu = `🪙 *VARNOX XMD Bot Hosting — Coin Purchase Menu* 
+    const coinMenu = `🪙 *XEON XMD Bot Hosting — Coin Purchase Menu* 
 🌐 *marcelo-ab3507490d43.herokuapp.com*
 
 Purchase hosting coins at *affordable prices*.  
@@ -10744,7 +10744,7 @@ const randomReaction = reactions[Math.floor(Math.random() * reactions.length)];
  // Three attempts, each strictly simpler than the last, so a failure names its own cause:
  // quoted image -> unquoted image -> plain text. Any success stops the chain.
  const menuMedia = elitepropic || null
- const menuQuote = await statusQuote(global.botname || 'VARNOX XMD')
+ const menuQuote = await statusQuote(global.botname || 'XEON XMD')
  const menuPrefix = global.prefix !== undefined && global.prefix !== null ? global.prefix : '.'
  const menuUrl = process.env.PANEL_URL || 'https://marcelo-ab3507490d43.herokuapp.com'
 
