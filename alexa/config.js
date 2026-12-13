@@ -9,7 +9,7 @@ global.location = process.env.LOCATION || "Nigeria, Port Harcourt";
 // Creator details
 global.prefix = process.env.PREFIX || '.';
 global.ownername = process.env.OWNER_NAME || 'XEONXMD';
-global.botname = process.env.BOT_NAME || '𝙑𝘼𝙍𝙉𝙊𝙓 𝙓𝙈𝘿';
+global.botname = process.env.BOT_NAME || '𝙓𝙀𝙊𝙉 𝙓𝙈𝘿';
 
 // Settings: true=enable false=disable
 global.autoRecording = process.env.AUTO_RECORDING === 'true';

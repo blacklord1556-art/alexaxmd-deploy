@@ -29,7 +29,7 @@ module.exports = {
   // ──────────────────────────────────────────────────────────
   //   BOT METADATA
   // ──────────────────────────────────────────────────────────
-  BOT_NAME:            process.env.BOT_NAME            || '𝙑𝘼𝙍𝙉𝙊𝙓 𝙓𝙈𝘿',
+  BOT_NAME:            process.env.BOT_NAME            || '𝙓𝙀𝙊𝙉 𝙓𝙈𝘿',
   BOT_VERSION:         process.env.BOT_VERSION         || '4.0.0',
   COMPANY:             process.env.COMPANY             || ' Incorporative',
   CREDITS:             process.env.CREDITS             || '',

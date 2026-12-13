@@ -9,7 +9,7 @@
 const os    = require('os');
 const chalk = require('chalk');
 
-const BRAND   = '𝙑𝘼𝙍𝙉𝙊𝙓 𝙓𝙈𝘿';
+const BRAND   = '𝙓𝙀𝙊𝙉 𝙓𝙈𝘿';
 let VERSION = '4.0.0';
 try { VERSION = require('../settings').BOT_VERSION || require('../package.json').version || '4.0.0'; } catch {}
 const WIDTH   = 62;
