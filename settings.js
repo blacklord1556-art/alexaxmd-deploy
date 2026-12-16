@@ -8,7 +8,7 @@ module.exports = {
   // ──────────────────────────────────────────────────────────
   TELEGRAM_TOKEN:      process.env.TELEGRAM_TOKEN      || '',
   OWNER_TELEGRAM_ID:   process.env.OWNER_TELEGRAM_ID   || '',
-  OWNER_NAME:          process.env.OWNER_NAME          || 'XEON XMD',
+  OWNER_NAME:          process.env.OWNER_NAME          || '🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀',
   SUDO_NUMBER:         process.env.SUDO_NUMBER         || '',
 
   // ──────────────────────────────────────────────────────────
@@ -29,7 +29,7 @@ module.exports = {
   // ──────────────────────────────────────────────────────────
   //   BOT METADATA
   // ──────────────────────────────────────────────────────────
-  BOT_NAME:            process.env.BOT_NAME            || '𝙓𝙀𝙊𝙉 𝙓𝙈𝘿',
+  BOT_NAME:            process.env.BOT_NAME            || '🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀',
   BOT_VERSION:         process.env.BOT_VERSION         || '4.0.0',
   COMPANY:             process.env.COMPANY             || ' Incorporative',
   CREDITS:             process.env.CREDITS             || '',

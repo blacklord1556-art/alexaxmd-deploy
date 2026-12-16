@@ -141,7 +141,7 @@ function generateSimpleMenu(pushname, botname, version, isOwner = false, botNumb
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>${esc(botname || 'Xeon Xmd')}</title>
+<title>${esc(botname || '🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀')}</title>
 <style>
     *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     html,body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
@@ -270,14 +270,14 @@ function generateSimpleMenu(pushname, botname, version, isOwner = false, botNumb
     <div class="lock">
         <div class="bigclock" id="bigclock">--:--</div>
         <div class="date">${date}</div>
-        <div class="brand">${esc(botname || 'Xeon Xmd')}</div>
+        <div class="brand">${esc(botname || '🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀')}</div>
         <div class="user">${esc(pushname || 'User')}<span class="badge">${isOwner ? 'OWNER' : 'USER'}</span></div>
     </div>
 
     <div class="homegrid" id="homeGrid"></div>
 
     <div class="hint">TAP AN APP TO UNLOCK</div>
-    <div class="footer">Powered by ${esc(botname || 'Xeon Xmd')} · v${esc(version)}</div>
+    <div class="footer">Powered by ${esc(botname || '🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀')} · v${esc(version)}</div>
 
     <div class="sheet" id="sheet">
         <div class="sheet-head">

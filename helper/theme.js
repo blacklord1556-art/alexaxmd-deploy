@@ -1,5 +1,5 @@
 // ============================================================
-//   helper/theme.js  —  console theme (XEONXMD)
+//   helper/theme.js  —  console theme (VARNOX X ULTRA)
 //   Look & feel matched to blacklorddev15/Alexaxmd:
 //   cyan brand tag, gray keys, ◆ section headings, ✓ ! × statuses,
 //   box-drawing startup report, •ON / •OFF toggles.
@@ -9,7 +9,7 @@
 const os    = require('os');
 const chalk = require('chalk');
 
-const BRAND   = '𝙓𝙀𝙊𝙉 𝙓𝙈𝘿';
+const BRAND   = 'VARNOX X ULTRA';
 let VERSION = '4.0.0';
 try { VERSION = require('../settings').BOT_VERSION || require('../package.json').version || '4.0.0'; } catch {}
 const WIDTH   = 62;
@@ -92,7 +92,7 @@ function togglePair(a, av, b, bv) {
 }
 
 /**
- * Print the XEONXMD startup report.
+ * Print the VARNOX X ULTRA startup report.
  * @param {object} d  data: platform,node,time,startup,prefix,mode,owner,commands,
  *                    sessions,panel,telegram,toggles,whatsapp,account,databases
  */

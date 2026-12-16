@@ -1,4 +1,4 @@
-# XEON XMD
+# 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀
 
 Self-hosted WhatsApp bot. Runs on an InstaBox machine under systemd from `/data/alexaxmd`,
 kept awake by three independent layers (on-box timers, a GitHub watcher, a Cloudflare Worker).

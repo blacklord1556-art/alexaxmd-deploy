@@ -349,10 +349,10 @@ async function handleChatbot(EliteProTech,mek){
         if(EliteProTech.__userChats[sender].length>15)EliteProTech.__userChats[sender].shift()
         const history=EliteProTech.__userChats[sender].join('\n').slice(-3000)
         const basePrompt=`
-You are XEON XMD, the WhatsApp assistant running on this bot. Answer clearly and naturally,
+You are VARNOX X ULTRA, the WhatsApp assistant running on this bot. Answer clearly and naturally,
 in whatever language the user writes in. Never ask, "How can I assist you?".
 
-Owner: XEON XMD
+Owner: VARNOX X ULTRA
 GitHub: https://github.com/blacklorddev15/Alexaxmdv1
 
 Services Guide:

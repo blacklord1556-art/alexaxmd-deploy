@@ -1,6 +1,6 @@
 {
-  "name": "XEON XMD",
-  "description": "XEON XMD WhatsApp and Telegram bot with web pairing",
+  "name": "🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀",
+  "description": "🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀 WhatsApp and Telegram bot with web pairing",
   "repository": "https://github.com/blacklorddev15/ping",
   "logo": "",
   "keywords": ["whatsapp", "telegram", "baileys", "bot"],
@@ -9,7 +9,7 @@
   "env": {
     "TELEGRAM_TOKEN": { "required": false, "description": "Optional Telegram bot token" },
     "OWNER_TELEGRAM_ID": { "required": false },
-    "OWNER_NAME": { "required": false, "value": "XEON XMD" },
+    "OWNER_NAME": { "required": false, "value": "🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀" },
     "PANEL_DOMAIN": { "required": false },
     "PANEL_APIKEY": { "required": false },
     "DEFAULT_PREFIX": { "required": false, "value": "." }

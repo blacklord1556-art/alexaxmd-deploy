@@ -300,7 +300,7 @@ if (!EliteProTech.public) {
 
 if (autobio) {
     EliteProTech.updateProfileStatus(
-        `𝙓𝙀𝙊𝙉 𝙓𝙈𝘿 ɪꜱ ɴᴏᴡ ᴀᴄᴛɪᴠᴇ ❯ ϙᴜᴏᴛᴇꜱ: ʏᴏᴜ ᴅᴏɴ'ᴛ ʜᴀᴠᴇ ᴛᴏ ʙᴇ ɢʀᴇᴀᴛ ᴛᴏ ꜱᴛᴀʀᴛ, ʙᴜᴛ ʏᴏᴜ ʜᴀᴠᴇ ᴛᴏ ꜱᴛᴀʀᴛ ᴛᴏ ʙᴇ ɢʀᴇᴀᴛ. 🚀`
+        `🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀 ɪꜱ ɴᴏᴡ ᴀᴄᴛɪᴠᴇ ❯ ϙᴜᴏᴛᴇꜱ: ʏᴏᴜ ᴅᴏɴ'ᴛ ʜᴀᴠᴇ ᴛᴏ ʙᴇ ɢʀᴇᴀᴛ ᴛᴏ ꜱᴛᴀʀᴛ, ʙᴜᴛ ʏᴏᴜ ʜᴀᴠᴇ ᴛᴏ ꜱᴛᴀʀᴛ ᴛᴏ ʙᴇ ɢʀᴇᴀᴛ. 🚀`
     ).catch(() => {})
 }
 	
@@ -365,7 +365,7 @@ async function buildLiveStatus(EliteProTech) {
     })() : 'WhatsApp'
     const operation = String(global.botMode || (EliteProTech.public ? 'public' : 'self')).toLowerCase()
     const owner = process.env.OWNER_NAME || global.ownername || packageJson.author || 'Unknown'
-    const botLabel = global.botname || '𝙓𝙀𝙊𝙉 𝙓𝙈𝘿'
+    const botLabel = global.botname || '🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀'
     const prefixLabel = global.prefix !== undefined ? global.prefix : '.'
 
     return `
@@ -373,7 +373,7 @@ async function buildLiveStatus(EliteProTech) {
 > ┃ ${botLabel}
 > ┗━━━━━━━━━━━━━⫹⫺
 > ┏━━━━━━━━━━━━━━━❍
-> │⫹⫺ \`𝗖𝗢𝗥𝗘\`: _*~𝙓𝙀𝙊𝙉 𝙓𝙈𝘿~*_ 🟢
+> │⫹⫺ \`𝗖𝗢𝗥𝗘\`: _*~🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀~*_ 🟢
 > │⫹⫺ \`𝗕𝗨𝗜𝗟𝗗 𝗜𝗗\`: 𝘷${packageJson.version || 'unknown'}
 > │⫹⫺ \`𝗢𝗪𝗡𝗘𝗥\`: ${owner}
 > │⫹⫺ \`𝗢𝗣𝗘𝗥𝗔𝗧𝗜𝗢𝗡\`: 🌐 ${operation}
@@ -507,7 +507,7 @@ console.log('[PACK] dispatch: cmd=%j public=%s creator=%s fromMe=%s chat=%s text
     const ctx = { deviceListMetadata: {}, deviceListMetadataVersion: 2 }
     const flow = (label, extra = {}) => ({
       body: { text: label },
-      footer: { text: 'XEON XMD' },
+      footer: { text: '🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀' },
       nativeFlowMessage: { buttons: btnButtons, messageParamsJson: '', ...extra },
     })
     const btnVariants = [
@@ -515,7 +515,7 @@ console.log('[PACK] dispatch: cmd=%j public=%s creator=%s fromMe=%s chat=%s text
       ['V2 v1wrap', { viewOnceMessage: { message: { messageContextInfo: ctx, interactiveMessage: flow('V2 viewOnceMessage') } } }],
       ['V3 v2wrap', { viewOnceMessageV2: { message: { messageContextInfo: ctx, interactiveMessage: flow('V3 viewOnceMessageV2') } } }],
       ['V4 v3ver', { viewOnceMessageV2: { message: { messageContextInfo: ctx, interactiveMessage: {
-        header: { title: 'XEON XMD', hasMediaAttachment: false },
+        header: { title: '🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀', hasMediaAttachment: false },
         ...flow('V4 viewOnceMessageV2 + messageVersion 3', { messageVersion: 3 }),
       } } } }],
     ]
@@ -536,7 +536,7 @@ console.log('[PACK] dispatch: cmd=%j public=%s creator=%s fromMe=%s chat=%s text
      const start = performance.now()
      await EliteProTech.sendMessage(m.chat, { react: { text: "⚙️", key: m.key } }).catch(() => {})
      const latency = Math.max(0, performance.now() - start)
-     const pongText = `Xeon Xmd pong ${latency.toFixed(0)}ms`
+     const pongText = `🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀 pong ${latency.toFixed(0)}ms`
 
      // Latency only: no website link, no interactive buttons. The reaction above is the
      // round-trip probe, so dropping the rest does not change the measurement.
@@ -591,7 +591,7 @@ END:VCARD`
     const memUsage = process.memoryUsage()
     const mb = (bytes) => (bytes / 1024 / 1024).toFixed(2)
 
-    const aliveText = `🤖 *𝗫𝗘𝗢𝗡𝗫𝗠𝗗 is Alive!*
+    const aliveText = `🤖 *🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀 is Alive!*
 *⌜ System Info ⌟*
 
 *▧ Speed :* ${speedMs.toFixed(4)} ms
@@ -608,7 +608,7 @@ END:VCARD`
         isForwarded: true,
         forwardedNewsletterMessageInfo: {
           newsletterJid: "120363287352245413@newsletter",
-          newsletterName: `ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿`,
+          newsletterName: `ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀`,
           serverMessageId: 1
         }
       }
@@ -793,7 +793,7 @@ case 'tiktok': {
                 "🎬 *TikTok Video*",
                 ...(details.length ? ["", ...details] : []),
                 "",
-                "> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*"
+                "> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*"
             ].join("\n");
 
             return await EliteProTech.sendMessage(
@@ -820,7 +820,7 @@ case 'tiktok': {
 🎬 *Title:* ${first.title || "No title"}
 🕒 *Duration:* ${first.duration || "N/A"}s
 
-> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`;
+> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`;
 
         await EliteProTech.sendMessage(
             m.chat,
@@ -865,7 +865,7 @@ case 'tiktokstalk': case 'tiktoksearch': {
 ❤️ Hearts: ${user.hearts}
 🎥 Videos: ${user.videos}
 🔗 Profile: ${user.profileUrl}
-> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*
+> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*
 `;
         
         await EliteProTech.sendMessage(m.chat, {
@@ -903,7 +903,7 @@ case 'mediafire': {
                     document: { url: download },
                     mimetype: mimetype || 'application/octet-stream',
                     fileName: filename || name || 'file',
-                    caption: `📦 *File Name:* ${name}\n📁 *Size:* ${size}\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`
+                    caption: `📦 *File Name:* ${name}\n📁 *Size:* ${size}\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`
                 },
                 { quoted: m }
             );
@@ -951,7 +951,7 @@ case 'wallpaper': {
     for (let i = 0; i < selectedImages.length; i++) {
       await EliteProTech.sendMessage(m.chat, {
         image: { url: selectedImages[i] },
-        caption: `🎨 *Wallpaper Search*\n\n📄 Search: "${text}"\n🖼 Wallpaper ${i + 1}/${maxResults}\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`,
+        caption: `🎨 *Wallpaper Search*\n\n📄 Search: "${text}"\n🖼 Wallpaper ${i + 1}/${maxResults}\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`,
       }, { quoted: m });
     }
   } catch (error) {
@@ -1072,7 +1072,7 @@ case 'ytmp3': {
         }
         if (video) {
             const body = `╭━━━━━━━━━
-┃ *XEON XMD MUSIC - DOWNLOADER*
+┃ *🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀 MUSIC - DOWNLOADER*
 
 > *ᴛɪᴛʟᴇ:* ${video.title}
 
@@ -1084,7 +1084,7 @@ case 'ytmp3': {
 
 ┃ *Enjoy your music®*
 ╰━━━━━━━━━━━━━━━━━━┈⊷
-> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`;
+> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`;
             await EliteProTech.sendMessage(m.chat, {
                 image: { url: video.thumbnail },
                 caption: body
@@ -1162,7 +1162,7 @@ case 'ytmp4': {
             videoThumb = video.thumbnail;
 
             const info = `╭━━━━━━━━━\n` +
-                `┃ *XEON XMD VIDEO - DOWNLOADER*\n\n` +
+                `┃ *🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀 VIDEO - DOWNLOADER*\n\n` +
                 `> *ᴛɪᴛʟᴇ:* ${video.title}\n\n` +
                 `┃ *ᴠɪᴇᴡꜱ:* ${video.views}\n` +
                 `┃ *ᴅᴜʀᴀᴛɪᴏɴ:* ${video.timestamp}\n` +
@@ -1170,7 +1170,7 @@ case 'ytmp4': {
                 `> *ᴜʀʟ:* ${video.url}\n\n` +
                 `┃ *Enjoy your video®*\n` +
                 `╰━━━━━━━━━━━━━━━━━━┈⊷\n` +
-                `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`;
+                `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`;
 
             await EliteProTech.sendMessage(m.chat, {
                 image: { url: video.thumbnail },
@@ -1189,7 +1189,7 @@ case 'ytmp4': {
         await EliteProTech.sendMessage(m.chat, {
             video: { url: data.download },
             mimetype: 'video/mp4',
-            caption: `🎬 *${data.title || videoTitle || "YouTube Video"}*\n> ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿`
+            caption: `🎬 *${data.title || videoTitle || "YouTube Video"}*\n> ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀`
         }, { quoted: m });
 
         await EliteProTech.sendMessage(m.chat, {
@@ -1216,7 +1216,7 @@ case 'anime': {
     const apiUrlForImages = `https://img.hazex.workers.dev/?prompt=${encodeURIComponent(text)}`;
     
     // Generate and send 5 images
-    const footer = "\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*";
+    const footer = "\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*";
     for (let i = 0; i < 5; i++) {
       await EliteProTech.sendMessage(m.chat, {
         image: { url: apiUrlForImages }, // URL is already constructed
@@ -1326,7 +1326,7 @@ case 'truth': {
 
       EliteProTech.sendMessage(from, {
         image: { url: imagePath },
-        caption: `${userTag}, you chose *TRUTH*!\n\n*Question:* ${truthQuestion}\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`,
+        caption: `${userTag}, you chose *TRUTH*!\n\n*Question:* ${truthQuestion}\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`,
         mentions: [m.sender],
       }, { quoted: m });
     } else {
@@ -1629,7 +1629,7 @@ case 'screenshot': {
             m.chat,
             {
                 image: { url: apiUrl },
-                caption: `*Screenshot captured successfully.*\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿*`
+                caption: `*Screenshot captured successfully.*\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀*`
             },
             { quoted: m }
         )
@@ -2047,19 +2047,19 @@ case 'save': {
             if (/image/.test(mime)) {
                 await EliteProTech.sendMessage(m.sender, {
                     image: media,
-                    caption: `${caption}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`
+                    caption: `${caption}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`
                 }, { quoted: m });
             } else if (/video/.test(mime)) {
                 await EliteProTech.sendMessage(m.sender, {
                     video: media,
-                    caption: `${caption}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`
+                    caption: `${caption}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`
                 }, { quoted: m });
             } else if (/audio/.test(mime)) {
                 await EliteProTech.sendMessage(m.sender, {
                     audio: media,
                     mimetype: 'audio/mp4',
                     ptt: false,
-                    caption: `${caption}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`
+                    caption: `${caption}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`
                 }, { quoted: m });
             } else {
                 return reply(`⚠️ Unsupported status type.`);
@@ -2068,7 +2068,7 @@ case 'save': {
         } else if (caption) {
             // Handle text-only status
             await EliteProTech.sendMessage(m.sender, {
-                text: `${caption}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`
+                text: `${caption}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`
             }, { quoted: m });
         } else {
             return reply(`⚠️ This status has no media or text.`);
@@ -2557,7 +2557,7 @@ try {
     
     // Send messages to the current batch
     await Promise.all(batch.map(participant =>
-      EliteProTech.sendMessage(participant, { text: `*GROUP BROADCAST*\n*Message:* ${message}\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`})
+      EliteProTech.sendMessage(participant, { text: `*GROUP BROADCAST*\n*Message:* ${message}\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`})
     ));
     
     // Add a delay before the next batch
@@ -2729,7 +2729,7 @@ case 'pinterest': {
                         caption:
                             `🎬 *Pinterest Video Downloaded!*\n` +
                             `📺 *Resolution:* ${media.resolution || "Original"}\n` +
-                            `> *Powered by 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿*`
+                            `> *Powered by 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀*`
                     },
                     { quoted: m }
                 );
@@ -2741,7 +2741,7 @@ case 'pinterest': {
                         caption:
                             `🖼️ *Pinterest Image Downloaded!*\n` +
                             `📺 *Resolution:* ${media.resolution || "Original"}\n` +
-                            `> *Powered by 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿*`
+                            `> *Powered by 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀*`
                     },
                     { quoted: m }
                 );
@@ -2792,7 +2792,7 @@ case 'pinterest': {
                                 `👤 ${pin.uploader?.full_name || "Unknown"}`
                         },
                         footer: {
-                            text: 'ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿'
+                            text: 'ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀'
                         },
                         nativeFlowMessage: {
                             buttons: [
@@ -2892,7 +2892,7 @@ case 'flirt': {
         }
         
         await EliteProTech.sendMessage(m.chat, {
-            text: `💘 *Flirty Line:*\n\n${res.result}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿*`
+            text: `💘 *Flirty Line:*\n\n${res.result}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀*`
         }, { quoted: m });
         
     } catch (err) {
@@ -2928,7 +2928,7 @@ case 'hdwallpaper': {
             
             await EliteProTech.sendMessage(m.chat, {
                 image: buffer,
-                caption: `🖼️ *Wallpaper Result ${i + 1}/5*\n\n📌 *Type:* ${type}\n🔍 *Query:* ${text}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿*`
+                caption: `🖼️ *Wallpaper Result ${i + 1}/5*\n\n📌 *Type:* ${type}\n🔍 *Query:* ${text}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀*`
             }, { quoted: m });
         }
         
@@ -2954,7 +2954,7 @@ case 'lyrics': {
         let { title, lyrics } = res.result;
         
         await EliteProTech.sendMessage(m.chat, {
-            text: `🎶 *Lyrics Found!*\n\n🎤 *Title:* ${title}\n\n📝 *Lyrics:*\n${lyrics}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿*`
+            text: `🎶 *Lyrics Found!*\n\n🎤 *Title:* ${title}\n\n📝 *Lyrics:*\n${lyrics}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀*`
         }, { quoted: m });
         
     } catch (err) {
@@ -3039,7 +3039,7 @@ case 'img': {
                 },
 
                 footer: {
-                    text: 'ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿'
+                    text: 'ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀'
                 },
 
                 nativeFlowMessage: {
@@ -3984,7 +3984,7 @@ case 'aio': {
                     video: { url: videoUrl },
                     mimetype: 'video/mp4',
                     fileName: `AIO_Video_${i + 1}.mp4`,
-                    caption: `🎥 *Video ${i + 1}*\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿*`
+                    caption: `🎥 *Video ${i + 1}*\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀*`
                 }, { quoted: m });
             }
         } else {
@@ -4308,7 +4308,7 @@ ${text}`;
             m.chat,
             {
                 text: msgText,
-                footer: '> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*',
+                footer: '> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*',
                 interactiveButtons: [
                     {
                         name: 'cta_copy',
@@ -4439,7 +4439,7 @@ case 'shazam': {
 🎼 *Genre:* ${song.genres?.join(', ') || 'Unknown'}
 🎯 *Match:* ${song.score ?? 'Unknown'}%
 
-> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`;
+> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`;
         await EliteProTech.sendMessage(m.chat, {
             text: caption
         }, {
@@ -4479,7 +4479,7 @@ case 'tourl': {
             m.chat,
             {
                 text: `*Media Uploaded Successfully ✅*\n*Media Link:*\n\n${fileUrl}\n\n💾 *Size:* ${size}`,
-                footer: '> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*',
+                footer: '> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*',
                 interactiveButtons: [
                     {
                         name: 'cta_url',
@@ -4660,7 +4660,7 @@ case 'story': {
 
 ✨ *Story:*
 ${story}
-> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`,
+> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`,
                 mentions: [sender]
             },
             { quoted: m }
@@ -4880,7 +4880,7 @@ case 'session': case 'pair': {
 ┃ 📞 *Number:* ${text}
 ┃ 🔢 *Code:* ${code}
 ╰━━━━━━━━
-> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`,
+> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`,
                     interactiveButtons: [
                         {
                             name: 'cta_copy',
@@ -5009,7 +5009,7 @@ case 'apk': {
 📁 *Size:* ${sizeMB}
 ⭐ *Rating:* ${app.stats?.rating?.avg || 'N/A'}
 
-> ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©`;
+> ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©`;
 
         await EliteProTech.sendMessage(m.chat, {
             document: { url: apkUrl },
@@ -5141,7 +5141,7 @@ case 'ship': {
     const bar = '❤️'.repeat(filled) + '🖤'.repeat(10 - filled)
 
     await EliteProTech.sendMessage(m.chat, {
-        text: `💘 *SHIP METER* 💘\n\n@${a.split('@')[0]} ❤️ @${b.split('@')[0]}\n\n${bar}\n*${pct}%*\n\n${verdict}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`,
+        text: `💘 *SHIP METER* 💘\n\n@${a.split('@')[0]} ❤️ @${b.split('@')[0]}\n\n${bar}\n*${pct}%*\n\n${verdict}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`,
         mentions: [a, b]
     }, { quoted: m })
 }
@@ -5176,7 +5176,7 @@ case 'poll': {
     break;
 }
 case 'panel': {
-    const coinMenu = `🪙 *XEON XMD Bot Hosting — Coin Purchase Menu* 
+    const coinMenu = `🪙 *🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀 Bot Hosting — Coin Purchase Menu* 
 🌐 *marcelo-ab3507490d43.herokuapp.com*
 
 Purchase hosting coins at *affordable prices*.  
@@ -5370,7 +5370,7 @@ case 'bet': {
 `;
         }
 
-        betText += `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`;
+        betText += `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`;
 
         await EliteProTech.sendMessage(
             m.chat,
@@ -6329,7 +6329,7 @@ case 'copilot': {
             })
         }
         
-        resultText += `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`
+        resultText += `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`
         
         await EliteProTech.sendMessage(m.chat, {
             text: resultText
@@ -6376,7 +6376,7 @@ case 'approve': {
             approvedText += `• @${number}\n`
         }
         
-        approvedText += `\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`
+        approvedText += `\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`
         
         await EliteProTech.sendMessage(m.chat, {
             text: approvedText,
@@ -6424,7 +6424,7 @@ case 'reject': {
             rejectText += `• @${number}\n`
         }
         
-        rejectText += `\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`
+        rejectText += `\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`
         
         await EliteProTech.sendMessage(m.chat, {
             text: rejectText,
@@ -6474,7 +6474,7 @@ ${text}`;
             m.chat,
             {
                 text: msgText,
-                footer: '> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*',
+                footer: '> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*',
                 interactiveButtons: [
                     {
                         name: 'cta_copy',
@@ -6613,7 +6613,7 @@ caption: `📢 *Fake Channel Generated*
 👥 Followers : ${followers}
 📅 Date : ${date}
 📝 Description : ${desc}
-> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`
+> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`
 }, { quoted: m })
 
 await EliteProTech.sendMessage(m.chat, { react: { text: "✅", key: m.key } })
@@ -6645,7 +6645,7 @@ await EliteProTech.sendMessage(m.chat, {
 image: { url: api },
 caption: `💳 *Fake Dana Generated*
 💰 Nominal : ${nominal}
-> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©*`
+> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©*`
 }, { quoted: m })
 
 await EliteProTech.sendMessage(m.chat, {
@@ -6815,7 +6815,7 @@ let text = `*📦 TELEGRAM STICKER PACK*
 🧩 Total Stickers: ${stickers.length}
 ━━━━━━━━━━━━━━━━⬣
 ⏳ Sending stickers...
-> ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿`
+> ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀`
 
 await EliteProTech.sendMessage(m.chat,{ text },{ quoted:m })
 
@@ -6850,7 +6850,7 @@ await EliteProTech.sendMessage(m.chat,{
 text:`*✅ STICKERS SENT*
 📦 Pack: ${pack.title}
 📤 Sent: ${sent} stickers
-> ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿`
+> ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀`
 },{ quoted:m })
 
 await EliteProTech.sendMessage(m.chat,{
@@ -6892,7 +6892,7 @@ txt += `${prefix}autoreact on/off\n`
 txt += `${prefix}mode public/private\n`
 txt += `${prefix}setprefix <prefix/none>\n`
 txt += `${prefix}groupsettings\n`
-txt += `> ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿`
+txt += `> ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀`
 
 await EliteProTech.sendMessage(m.chat, {
     image: elitepropic,
@@ -9408,7 +9408,7 @@ Invite your friends using the link below.
 🔗 ${groupLink}
 
 👇 Tap the *Join Group* button below to join instantly or copy the invite link to share with others.`,
-        footer: "ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿©",
+        footer: "ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀©",
         buttons: [
             {
                 name: "cta_url",
@@ -9511,7 +9511,7 @@ ${repo.description || "No description provided"}.
                 forwardingScore: 5,
                 isForwarded: true,
                 forwardedNewsletterMessageInfo: {
-                    newsletterName: "𝙓𝙀𝙊𝙉 𝙓𝙈𝘿-ꜱᴜᴘᴘᴏʀᴛ",
+                    newsletterName: "🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀-ꜱᴜᴘᴘᴏʀᴛ",
                     newsletterJid: "120363287352245413@newsletter"
                 }
             }
@@ -10279,7 +10279,7 @@ case 'menu2': {
       const { generateTextMenu } = require('../helper/menu2.js')
       const m2Text = generateTextMenu(
         pushname || 'User',
-        process.env.BOT_NAME || '𝙓𝙀𝙊𝙉 𝙓𝙈𝘿',
+        process.env.BOT_NAME || '🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀',
         process.env.BOT_VERSION || '4.0.0',
         !!isCreator,
         m2Link,
@@ -10733,7 +10733,7 @@ ${readmore}
 │ ⧎ 𝘾𝙝𝙖𝙣𝙣𝙚𝙡𝙞𝙙
 ┗━━━━━━━━━━━━━━━❍
 
-> ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙓𝙀𝙊𝙉 𝙓𝙈𝘿`; 
+> ᴘᴏᴡᴇʀᴇᴅ ʙʏ 🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀`; 
 const reactions = ["✅", "🔥", "😎", "👌", "😏", "🌟", "⚡", "💥", "🎉", "🧘", "🥺", "😉", "🔔", "🤫"];
 const randomReaction = reactions[Math.floor(Math.random() * reactions.length)];
  const blockquotedMenu = elitemenuoh.split('\n')
@@ -10744,7 +10744,7 @@ const randomReaction = reactions[Math.floor(Math.random() * reactions.length)];
  // Three attempts, each strictly simpler than the last, so a failure names its own cause:
  // quoted image -> unquoted image -> plain text. Any success stops the chain.
  const menuMedia = elitepropic || null
- const menuQuote = await statusQuote(global.botname || 'XEON XMD')
+ const menuQuote = await statusQuote(global.botname || '🏀...⃪ͥ͢ ᷟ𐏓⃝⃪🏀𝑽𝒂𝒓𝒏𝒐𝒙 𝑿 𝑼𝒍𝒕𝒓𝒂𐏓⋆͙̈⍨⃝🏀')
  const menuPrefix = global.prefix !== undefined && global.prefix !== null ? global.prefix : '.'
  const menuUrl = process.env.PANEL_URL || 'https://marcelo-ab3507490d43.herokuapp.com'
 
